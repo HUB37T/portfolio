@@ -66,6 +66,11 @@ h3 a:hover{text-decoration:underline}
 .more h3,.certs h3{font-size:18px}
 .more p{margin:0 0 12px}
 .more p:last-child{margin:0}
+.more .btn{background:var(--bg)}
+.shot{display:block;margin-bottom:16px}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+.shot.top-crop img{object-fit:cover;object-position:top}
+.shot:hover img{border-color:var(--text)}
 .timeline{list-style:none;margin:0;padding:0}
 .timeline>li{display:grid;grid-template-columns:220px 1fr;gap:6px 24px;padding:26px 0;border-bottom:1px solid var(--line)}
 .timeline>li:first-child{padding-top:0}
