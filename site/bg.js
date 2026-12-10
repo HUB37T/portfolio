@@ -61,7 +61,7 @@ fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text)
     link.setAttribute("d", `M${p.x} ${p.y}L${at(near).join(" ")}`);
     link.style.visibility = "visible";
     // touch is left alone so that swiping over the network still scrolls the page
-    const free = event.pointerType !== "touch" && !event.target.closest("a,button,img,figure,p,h1,h2,h3,li,dt,dd,.game");
+    const free = event.pointerType !== "touch" && !event.target.closest("dialog,a,button,img,figure,p,h1,h2,h3,li,dt,dd,.game");
     return free && away(near) <= near.querySelector(".bg-disc").r.baseVal.value * 1.2 ? near : undefined;
   }
   const cursor = (value) => { document.documentElement.style.cursor = value; };

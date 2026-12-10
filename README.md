@@ -1,7 +1,7 @@
 # portfolio
 
 Source of [hub37t.dev](https://hub37t.dev): one home page and a step-by-step walkthrough for each of three projects.
-Plain HTML and CSS in `site/`, dark theme, with no build step. Two scripts: `site/bg.js` lets the network background (`site/img/bg.svg`) react to the pointer (emblems can be dragged with a mouse) and fade on scroll, and `site/game.js` is the network puzzle on the home page (check its logic with `node test_game.js`).
+Plain HTML and CSS in `site/`, dark theme, with no build step. Three scripts: `site/zoom.js` opens pictures in a pop-up, `site/bg.js` lets the network background (`site/img/bg.svg`) react to the pointer (emblems can be dragged with a mouse) and fade on scroll, and `site/game.js` is the network puzzle on the home page (check its logic with `node test_game.js`).
 
 Project text lives in the HTML pages. It is taken from the project repositories, and the other work, experience, certificates and skills on the home page come from Hubert's CV; photos, badges and screenshots there were supplied by Hubert. Keep it that way when editing.
 

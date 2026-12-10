@@ -119,6 +119,14 @@ footer a{color:var(--muted)}
 .namerow h1{flex:1;min-width:0;margin:0}
 .photo{flex:none;width:clamp(92px,13vw,150px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;padding:5px;border:2px solid var(--text)}
 
+/* picture pop-up */
+.zoom{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(18,16,15,.94);color:var(--text)}
+.zoom[open]{display:flex;align-items:center;justify-content:center}
+.zoom img{width:auto;max-width:calc(100vw - 32px);max-height:calc(100vh - 140px);border-radius:8px}
+.zoom button{position:absolute;top:14px;right:16px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);font:28px/1 system-ui,sans-serif;cursor:pointer}
+.zoom button:hover,.zoom button:focus-visible{border-color:var(--text);outline:none}
+html:has(.zoom[open]){overflow:hidden}
+
 /* network puzzle */
 .game{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .game[hidden]{display:none}
