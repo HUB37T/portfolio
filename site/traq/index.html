@@ -3,31 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}}catch(e){}</script>
+<meta name="color-scheme" content="dark">
 <title>TRAQ / Vehicle Tracking · Hubert Cendana</title>
-<meta name="description" content="Counts vehicles crossing a virtual line and indicates congestion.">
-<link rel="stylesheet" href="../style.css?v=2">
+<meta name="description" content="Counts cars, motorcycles, buses and trucks crossing a virtual line in fixed-camera footage, and shows a congestion indication. Built as the final project for a Digital Image Processing and Computer Vision course.">
+<link rel="stylesheet" href="../style.css?v=3">
 </head>
-<body data-project="traq">
-<main class="sheet">
-<header>
-  <button class="themebtn" id="themeBtn" type="button"></button>
-  <a class="back" href="../">← Hubert Cendana</a>
-  <h1 class="page" id="title">TRAQ / Vehicle Tracking</h1>
-  <p class="lede" id="lede">Counts vehicles crossing a virtual line and indicates congestion.</p>
-  <div class="actions" id="actions"></div>
-  <p class="note" id="demoNote"></p>
+<body>
+<nav class="top wrap" aria-label="Main">
+  <a class="brand" href="../">Hubert Cendana</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#research">Research</a>
+  <a href="https://github.com/HUB37T">GitHub</a>
+</nav>
+<main>
+<header class="intro wrap">
+  <h1>TRAQ / Vehicle Tracking</h1>
+  <p class="bio">Counts cars, motorcycles, buses and trucks crossing a virtual line in fixed-camera footage, and shows a congestion indication. Built as the final project for a Digital Image Processing and Computer Vision course.</p>
+  <div class="actions"><a class="btn primary" href="https://pred-autoscaler.bccdev.id/vehicle-tracking/demo/">Try the live demo</a><a class="btn" href="https://github.com/HUB37T/Vehicle-Tracking">Source code</a></div>
+  <p class="note">The live demo runs on a separate shared server. Its interface is in Indonesian. Pick one of the built-in sample clips (“Sumber video”); if you upload your own, keep it short, about 720p, and know that the server stores it. Faces and plates in these screenshots are blurred.</p>
+  <p class="stack">Python, YOLO, ByteTrack, Streamlit</p>
 </header>
-<section>
-  <h2><span class="fig">WALKTHROUGH</span>How it works</h2>
-  <noscript><p class="note">This walkthrough needs JavaScript.</p></noscript>
-  <div id="walk"></div>
-  <p class="stack" id="stack"></p>
+<section class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>
+      <h3>Video</h3>
+      <p>Footage from a fixed camera. Each frame can go through optional preprocessing first, for example CLAHE.</p>
+      <figure><a href="../img/traq-setup.webp"><img src="../img/traq-setup.webp" alt="Uploading a 15-second clip in the app." loading="lazy"></a><figcaption>Uploading a 15-second clip in the app.</figcaption></figure>
+    </li>
+    <li>
+      <h3>YOLO</h3>
+      <p>YOLO detects the vehicles. YOLO11n is the default for local use, and YOLO26n is available as an edge candidate.</p>
+      <figure><a href="../img/traq-results.webp"><img src="../img/traq-results.webp" alt="Each box carries a class and a confidence score." loading="lazy"></a><figcaption>Each box carries a class and a confidence score.</figcaption></figure>
+    </li>
+    <li>
+      <h3>ByteTrack</h3>
+      <p>ByteTrack links detections across frames, so each vehicle keeps one ID.</p>
+      <p class="seen">In the screenshot under step 2: The number after the class is the track ID; the thin lines are the paths.</p>
+    </li>
+    <li>
+      <h3>Counting line</h3>
+      <p>A crossing is recorded once when a vehicle's track crosses the virtual line under the counting rules. Counts are kept per vehicle type and per direction, A→B and B→A.</p>
+      <p class="seen">In the screenshot under step 1: Dragging points P1 and P2 places the line.</p>
+    </li>
+    <li>
+      <h3>Congestion indicator</h3>
+      <p>Congestion is judged from how full a chosen zone is and from slow movement that persists for a set duration.</p>
+      <figure><a href="../img/traq-congestion.webp"><img src="../img/traq-congestion.webp" alt="“INDIKASI MACET” (congestion indicated): 6 tracks, 60% of the zone." loading="lazy"></a><figcaption>“INDIKASI MACET” (congestion indicated): 6 tracks, 60% of the zone.</figcaption></figure>
+    </li>
+    <li>
+      <h3>Streamlit</h3>
+      <p>The interface lets you set the line and zones, run a short test, and read the results: recap, per-lane counts, annotated video, traffic status, and downloads (video and CSV).</p>
+      <p class="seen">In the screenshot under step 2: One run on the 15-second clip: 24 crossings (14 A→B, 10 B→A), 3 events flagged for review.</p>
+    </li>
+  </ol>
+  <p class="next">Next project: <a href="../rain/">MLOps Rain Prediction</a></p>
 </section>
-<footer><span><b>HUB37T</b> / traq</span><span><a href="../">All projects</a> · <a href="https://github.com/HUB37T">GitHub profile</a></span></footer>
 </main>
-<script src="../common.js?v=2"></script>
-<script src="../project.js?v=2"></script>
+<footer class="wrap">Hubert Cendana, <a href="https://github.com/HUB37T">github.com/HUB37T</a></footer>
 </body>
 </html>

@@ -3,31 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}}catch(e){}</script>
+<meta name="color-scheme" content="dark">
 <title>MLOps Rain Prediction · Hubert Cendana</title>
-<meta name="description" content="Estimates the chance of rain over the next three hours in Malang.">
-<link rel="stylesheet" href="../style.css?v=2">
+<meta name="description" content="An experimental system that estimates the chance of rain over the next three hours in the city of Malang. It is not an official weather warning.">
+<link rel="stylesheet" href="../style.css?v=3">
 </head>
-<body data-project="rain">
-<main class="sheet">
-<header>
-  <button class="themebtn" id="themeBtn" type="button"></button>
-  <a class="back" href="../">← Hubert Cendana</a>
-  <h1 class="page" id="title">MLOps Rain Prediction</h1>
-  <p class="lede" id="lede">Estimates the chance of rain over the next three hours in Malang.</p>
-  <div class="actions" id="actions"></div>
-  <p class="note" id="demoNote"></p>
+<body>
+<nav class="top wrap" aria-label="Main">
+  <a class="brand" href="../">Hubert Cendana</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#research">Research</a>
+  <a href="https://github.com/HUB37T">GitHub</a>
+</nav>
+<main>
+<header class="intro wrap">
+  <h1>MLOps Rain Prediction</h1>
+  <p class="bio">An experimental system that estimates the chance of rain over the next three hours in the city of Malang. It is not an official weather warning.</p>
+  <div class="actions"><a class="btn" href="https://github.com/HUB37T/MLOps-Rain-Prediction">Source code</a></div>
+  <p class="note">The screenshots are from the running dashboard, whose interface is in Indonesian.</p>
+  <p class="stack">Python, scikit-learn, MLflow, DVC, FastAPI, React, TypeScript, Vite, Docker Compose, GitHub Actions</p>
 </header>
-<section>
-  <h2><span class="fig">WALKTHROUGH</span>How it works</h2>
-  <noscript><p class="note">This walkthrough needs JavaScript.</p></noscript>
-  <div id="walk"></div>
-  <p class="stack" id="stack"></p>
+<section class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>
+      <h3>Open‑Meteo</h3>
+      <p>Hourly forecast data for Malang (latitude -7.9666, longitude 112.6326) from the Open-Meteo API: temperature, humidity, precipitation, rain, cloud cover, wind speed and direction, and sea-level pressure.</p>
+    </li>
+    <li>
+      <h3>Ingestion</h3>
+      <p>An ingestion script pulls the data, either run by hand or by an hourly systemd timer. Every fetch is saved under a timestamped file name, so earlier data is never overwritten when the script runs again.</p>
+    </li>
+    <li>
+      <h3>Validation</h3>
+      <p>A preprocessing script cleans and validates the raw data. Data that fails validation is set aside in a quarantine folder instead of reaching training.</p>
+    </li>
+    <li>
+      <h3>Training</h3>
+      <p>Experiments and model versions are tracked in the MLflow Model Registry. Datasets are versioned with DVC. A GitHub Actions workflow runs pytest, pulls the data, retrains, validates metrics, smoke-tests inference, and registers the candidate as Staging. It never changes Production.</p>
+    </li>
+    <li>
+      <h3>FastAPI</h3>
+      <p>A FastAPI backend serves the predictions. Today it reads them from SQLite, written by an hourly pipeline on the host VM. The API does not yet load the model from the Registry itself: the hourly unit in the repository runs a local logistic regression artifact, rain-baseline-v1.</p>
+      <figure><a href="../img/rain-history.webp"><img src="../img/rain-history.webp" alt="24-hour prediction history, one row per hourly run." loading="lazy"></a><figcaption>24-hour prediction history, one row per hourly run.</figcaption></figure>
+    </li>
+    <li>
+      <h3>Dashboard</h3>
+      <p>A React, TypeScript and Vite dashboard shows the predictions. The whole stack runs through Docker Compose, with MLflow, backend and frontend started in a health-checked order.</p>
+      <figure><a href="../img/rain-dashboard.webp"><img src="../img/rain-dashboard.webp" alt="Snapshot from 8 December 2026: 62.9% against a 43.3% decision threshold. One reading, not an accuracy measure, from a model other than rain-baseline-v1." loading="lazy"></a><figcaption>Snapshot from 8 December 2026: 62.9% against a 43.3% decision threshold. One reading, not an accuracy measure, from a model other than rain-baseline-v1.</figcaption></figure>
+    </li>
+  </ol>
+  <p class="next">Next project: <a href="../wastenot/">WasteNot AI</a></p>
 </section>
-<footer><span><b>HUB37T</b> / rain</span><span><a href="../">All projects</a> · <a href="https://github.com/HUB37T">GitHub profile</a></span></footer>
 </main>
-<script src="../common.js?v=2"></script>
-<script src="../project.js?v=2"></script>
+<footer class="wrap">Hubert Cendana, <a href="https://github.com/HUB37T">github.com/HUB37T</a></footer>
 </body>
 </html>

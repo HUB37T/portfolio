@@ -1,9 +1,9 @@
 # portfolio
 
 Source of [hub37t.dev](https://hub37t.dev): one home page and a step-by-step walkthrough for each of three projects.
-Plain HTML, CSS and JavaScript in `site/`, with no build step.
+Plain HTML and CSS in `site/`, dark theme, with no build step and no JavaScript.
 
-Project text lives in `site/common.js`. It is taken from the project repositories; keep it that way when editing.
+Project text lives in the HTML pages. It is taken from the project repositories; keep it that way when editing.
 
 ## Preview
 
@@ -25,4 +25,4 @@ ssh user@host "chmod -R u=rwX,go=rX porto-new && sudo rm -rf /var/www/porto.old 
 
 The previous version stays in `/var/www/porto.old` for rollback. The `chmod` matters when copying from Windows, otherwise the web server cannot read the folders.
 
-Cloudflare caches CSS and JavaScript: when you change one, raise the `?v=` number where the HTML files load it.
+Cloudflare caches CSS: when you change `style.css`, raise the `?v=` number where the HTML files load it.
