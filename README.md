@@ -42,7 +42,7 @@ Add the printed key to that repository as a deploy key with write access, then:
 sudo systemctl start porto-backup
 ```
 
-To restore on a new server, install the editor, then copy `content.json` and `uploads/` from a clone of the backup repository into `/var/lib/porto`, **before** running `setup-backup.sh`, and rebuild:
+To restore on a new server, install the editor, then copy `content.json` and `uploads/` from a clone of the backup repository into `/var/lib/porto`, **before** running `setup-backup.sh` (and delete the old server's deploy key), then rebuild:
 
 ```sh
 sudo chown -R porto:porto /var/lib/porto && sudo systemctl restart porto-admin
