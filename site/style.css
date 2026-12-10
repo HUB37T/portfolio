@@ -61,6 +61,11 @@ h3 a:hover{text-decoration:underline}
 .steps figure img{max-height:75vh;width:auto;margin:0 auto;border-radius:6px}
 figcaption{margin-top:12px;text-align:center}
 .steps .seen{margin-top:10px}
+.data{width:100%;max-width:600px;margin-top:20px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.data th,.data td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+.data th:first-child{text-align:left}
+.data thead th{color:var(--muted);font-weight:600}
+.keep{text-transform:none}
 .next{margin:64px 0 0;padding-top:24px;border-top:1px solid var(--line)}
 
 .contact{list-style:none;margin:0;padding:0;font-size:20px;font-weight:300}
