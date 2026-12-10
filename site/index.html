@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>Hubert Cendana (HUB37T)</title>
 <meta name="description" content="Hubert Cendana: AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN. Portfolio with a walkthrough of three projects.">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <nav class="top wrap" aria-label="Main">
@@ -17,10 +17,29 @@
 </nav>
 <main>
 <header class="hero wrap">
+  <div>
   <h1>Hubert Cendana</h1>
   <p class="role">AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN</p>
   <p class="bio">I'm a Computer Science undergraduate interested in how networks and AI work together. I have hands-on experience with network deployment, system configuration, 5G infrastructure, and Edge AI through AI-RAN. My projects include an MLOps pipeline for rain prediction in Malang and computer vision applications for waste detection and vehicle tracking. I'm especially curious about what it takes to run AI reliably at the network edge.</p>
   <div class="actions"><a class="btn primary" href="#projects">View projects</a><a class="btn" href="https://www.linkedin.com/in/hubert-cendana">LinkedIn</a><a class="btn" href="https://github.com/HUB37T">GitHub</a></div>
+  </div>
+  <div class="areas">
+    <div class="map" role="group" aria-label="Areas of focus">
+      <svg class="wires" viewBox="0 0 100 100" aria-hidden="true"><line data-ends="ai cv" x1="50.0" y1="14.0" x2="84.24" y2="38.88"/><line data-ends="ai ran" x1="50.0" y1="14.0" x2="71.16" y2="79.12"/><line data-ends="ai 5g" x1="50.0" y1="14.0" x2="28.84" y2="79.12"/><line data-ends="ai net" x1="50.0" y1="14.0" x2="15.76" y2="38.88"/><line data-ends="cv ran" x1="84.24" y1="38.88" x2="71.16" y2="79.12"/><line data-ends="cv 5g" x1="84.24" y1="38.88" x2="28.84" y2="79.12"/><line data-ends="cv net" x1="84.24" y1="38.88" x2="15.76" y2="38.88"/><line data-ends="ran 5g" x1="71.16" y1="79.12" x2="28.84" y2="79.12"/><line data-ends="ran net" x1="71.16" y1="79.12" x2="15.76" y2="38.88"/><line data-ends="5g net" x1="28.84" y1="79.12" x2="15.76" y2="38.88"/></svg>
+      <button type="button" class="emblem" data-area="ai" aria-pressed="true" style="--x:50.0%;--y:14.0%"><span class="medal"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="flow" d="M13 11 23 16M13 23 23 18M13 25 23 30M13 37 23 32M29 18 37 23M29 30 37 25"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="24" r="3.5"/><circle cx="10" cy="38" r="3.5"/><circle cx="26" cy="17" r="3.5"/><circle cx="26" cy="31" r="3.5"/><circle cx="40" cy="24" r="3.5"/></svg></span><span class="label">AI/ML</span></button>
+      <button type="button" class="emblem" data-area="cv" aria-pressed="false" style="--x:84.24%;--y:38.88%"><span class="medal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16V7h9M32 7h9v9M41 32v9h-9M16 41H7v-9"/><path class="flow" d="M10 24c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10s-10-3-14-10z"/><circle cx="24" cy="24" r="4.5"/></svg></span><span class="label">Computer Vision</span></button>
+      <button type="button" class="emblem" data-area="ran" aria-pressed="false" style="--x:71.16%;--y:79.12%"><span class="medal"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="22" width="18" height="18" rx="3"/><rect x="21" y="28" width="6" height="6"/><path d="M15 27H9M15 35H9M33 27h6M33 35h6M20 40v5M28 40v5"/><path class="flow" d="M18 16a9 9 0 0 1 12 0M13 10a17 17 0 0 1 22 0"/></svg></span><span class="label">AI-RAN</span></button>
+      <button type="button" class="emblem" data-area="5g" aria-pressed="false" style="--x:28.84%;--y:79.12%"><span class="medal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 42 24 19l8 23M19 34h10"/><circle cx="24" cy="15" r="3"/><path class="flow" d="M17 22a10 10 0 0 1 0-14M31 8a10 10 0 0 1 0 14M11 27a18 18 0 0 1 0-24M37 3a18 18 0 0 1 0 24"/></svg></span><span class="label">5G</span></button>
+      <button type="button" class="emblem" data-area="net" aria-pressed="false" style="--x:15.76%;--y:38.88%"><span class="medal"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="flow" d="M24 17v8M10 33v-8h28v8M24 25v8"/><rect x="18" y="7" width="12" height="10" rx="2"/><rect x="5" y="33" width="10" height="9" rx="2"/><rect x="19" y="33" width="10" height="9" rx="2"/><rect x="33" y="33" width="10" height="9" rx="2"/></svg></span><span class="label">Network Infrastructure</span></button>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div data-area="ai"><h2>AI/ML</h2><p>An MLOps pipeline from weather data to a served prediction, and a YOLO plus Gemini recommendation system grounded in published guides.</p><p class="links"><a href="rain/">MLOps Rain Prediction</a><a href="wastenot/">WasteNot AI</a></p></div>
+      <div data-area="cv" hidden><h2>Computer Vision</h2><p>YOLO11 object detection for waste, and YOLO with ByteTrack for counting vehicles and indicating congestion.</p><p class="links"><a href="wastenot/">WasteNot AI</a><a href="traq/">TRAQ / Vehicle Tracking</a></p></div>
+      <div data-area="ran" hidden><h2>AI-RAN</h2><p>Hands-on experience with Edge AI through AI-RAN. My open question: what does it take to run AI reliably at the network edge?</p></div>
+      <div data-area="5g" hidden><h2>5G</h2><p>Hands-on experience with 5G infrastructure. One thread I'm pulling on: KV cache transfer between gNBs.</p></div>
+      <div data-area="net" hidden><h2>Network Infrastructure</h2><p>Hands-on experience with network deployment and system configuration.</p></div>
+    </div>
+  </div>
 </header>
 
 <section class="wrap" id="projects">
@@ -29,6 +48,7 @@
     <a class="cover" href="rain/"><img src="img/rain-dashboard.webp" alt="Rain risk dashboard showing a 62.9% chance of rain in the next three hours"></a>
     <div>
       <h3><a href="rain/">MLOps Rain Prediction</a></h3>
+      <ul class="tags"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="flow" d="M13 11 23 16M13 23 23 18M13 25 23 30M13 37 23 32M29 18 37 23M29 30 37 25"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="24" r="3.5"/><circle cx="10" cy="38" r="3.5"/><circle cx="26" cy="17" r="3.5"/><circle cx="26" cy="31" r="3.5"/><circle cx="40" cy="24" r="3.5"/></svg>AI/ML</li></ul>
       <p>An experimental system that estimates the chance of rain over the next three hours in the city of Malang. It is not an official weather warning.</p>
       <p class="stack">Python, scikit-learn, MLflow, DVC, FastAPI, React, TypeScript, Vite, Docker Compose, GitHub Actions</p>
       <div class="actions"><a class="btn primary" href="rain/">Read the walkthrough</a><a class="btn" href="https://github.com/HUB37T/MLOps-Rain-Prediction">Source code</a></div>
@@ -38,6 +58,7 @@
     <a class="cover" href="wastenot/"><img src="img/wastenot-detect.webp" alt="A bottle held up to the camera, boxed and labelled by the detector"></a>
     <div>
       <h3><a href="wastenot/">WasteNot AI</a></h3>
+      <ul class="tags"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="flow" d="M13 11 23 16M13 23 23 18M13 25 23 30M13 37 23 32M29 18 37 23M29 30 37 25"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="24" r="3.5"/><circle cx="10" cy="38" r="3.5"/><circle cx="26" cy="17" r="3.5"/><circle cx="26" cy="31" r="3.5"/><circle cx="40" cy="24" r="3.5"/></svg>AI/ML</li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16V7h9M32 7h9v9M41 32v9h-9M16 41H7v-9"/><path class="flow" d="M10 24c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10s-10-3-14-10z"/><circle cx="24" cy="24" r="4.5"/></svg>Computer Vision</li></ul>
       <p>The AI component of the WasteNot platform, in the waste-not-app organization. My contribution: 25 commits, mostly YOLO tuning experiments, dataset audits, and preparing the model bundle.</p>
       <p class="stack">Python, FastAPI, YOLO11 (Ultralytics), Gemini, Docker</p>
       <div class="actions"><a class="btn primary" href="wastenot/">Read the walkthrough</a><a class="btn" href="https://github.com/waste-not-app/waste-not-ai">Source code</a></div>
@@ -47,6 +68,7 @@
     <a class="cover" href="traq/"><img src="img/traq-congestion.webp" alt="Traffic camera frame with boxed vehicles, a counting line and a congestion indication"></a>
     <div>
       <h3><a href="traq/">TRAQ / Vehicle Tracking</a></h3>
+      <ul class="tags"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16V7h9M32 7h9v9M41 32v9h-9M16 41H7v-9"/><path class="flow" d="M10 24c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10s-10-3-14-10z"/><circle cx="24" cy="24" r="4.5"/></svg>Computer Vision</li></ul>
       <p>Counts cars, motorcycles, buses and trucks crossing a virtual line in fixed-camera footage, and shows a congestion indication. Built as the final project for a Digital Image Processing and Computer Vision course.</p>
       <p class="stack">Python, YOLO, ByteTrack, Streamlit</p>
       <div class="actions"><a class="btn primary" href="traq/">Read the walkthrough</a><a class="btn" href="https://pred-autoscaler.bccdev.id/vehicle-tracking/demo/">Try the live demo</a><a class="btn" href="https://github.com/HUB37T/Vehicle-Tracking">Source code</a></div>
@@ -80,5 +102,6 @@
 </section>
 </main>
 <footer class="wrap"><span>Hubert Cendana</span><a href="https://www.linkedin.com/in/hubert-cendana">LinkedIn</a><a href="https://github.com/HUB37T">GitHub</a></footer>
+<script src="emblems.js?v=5"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 # portfolio
 
 Source of [hub37t.dev](https://hub37t.dev): one home page and a step-by-step walkthrough for each of three projects.
-Plain HTML and CSS in `site/`, dark theme, with no build step and no JavaScript.
+Plain HTML and CSS in `site/`, dark theme, with no build step. The only script is `site/emblems.js`, for the emblem map on the home page.
 
 Project text lives in the HTML pages. It is taken from the project repositories; keep it that way when editing.
 
@@ -25,4 +25,4 @@ ssh user@host "chmod -R u=rwX,go=rX porto-new && sudo rm -rf /var/www/porto.old 
 
 The previous version stays in `/var/www/porto.old` for rollback. The `chmod` matters when copying from Windows, otherwise the web server cannot read the folders.
 
-Cloudflare caches CSS: when you change `style.css`, raise the `?v=` number where the HTML files load it.
+Cloudflare caches CSS: when you change `style.css` or `emblems.js`, raise the `?v=` number where the HTML files load it.
