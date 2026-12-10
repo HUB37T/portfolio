@@ -1,7 +1,7 @@
 "use strict";
 // The emblem background answers the pointer: the nearest emblem lights up and links to it,
 // like a device attaching to a node. Without this script the same SVG stays as a still-life CSS background.
-const url = new URL("img/bg.svg?v=3", document.currentScript.src);
+const url = new URL("img/bg.svg?v=4", document.currentScript.src);
 fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text) => {
   const layer = document.createElement("div");
   layer.className = "bg";
