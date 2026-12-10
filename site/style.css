@@ -73,6 +73,11 @@ h3 a:hover{text-decoration:underline}
 .timeline h3{font-size:19px;margin:0 0 4px}
 .when,.timeline .org,.certs span{color:var(--muted);font-size:15px}
 .timeline ul{margin:10px 0 0;padding-left:18px;max-width:68ch}
+ /* widths follow each photo's shape, so the row has one height */
+.photos{display:flex;gap:10px;margin-top:18px}
+.photos a{flex:var(--r) 1 0;min-width:0}
+.photos img{width:100%;border:1px solid var(--line);border-radius:8px}
+.photos a:hover img{border-color:var(--text)}
 .certs{gap:32px}
 .certs ul{list-style:none;margin:0;padding:0}
 .certs li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -143,6 +148,8 @@ body::before,.bg,body.scrolled .bg{opacity:.24;-webkit-mask-image:none;mask-imag
 section{padding:48px 0}
 .project{grid-template-columns:1fr;gap:20px}
 .skills div,.timeline>li{grid-template-columns:1fr}
+.photos{flex-direction:column}
+.photos a{flex:none}
 .steps li{padding-left:0}
 .steps li::before{position:static;margin-bottom:12px}
 }
