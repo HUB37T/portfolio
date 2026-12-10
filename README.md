@@ -1,7 +1,7 @@
 # portfolio
 
 Source of [hub37t.dev](https://hub37t.dev): one home page and a step-by-step walkthrough for each of three projects.
-Plain HTML and CSS in `site/`, dark theme, with no build step. The only script is `site/bg.js`, which lets the emblem background (`site/img/bg.svg`) react to the pointer.
+Plain HTML and CSS in `site/`, dark theme, with no build step. Two scripts: `site/bg.js` lets the emblem background (`site/img/bg.svg`) react to the pointer, and `site/game.js` is the network puzzle on the home page (check its logic with `node test_game.js`).
 
 Project text lives in the HTML pages. It is taken from the project repositories; keep it that way when editing.
 

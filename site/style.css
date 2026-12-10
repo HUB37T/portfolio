@@ -14,8 +14,7 @@ img{display:block;max-width:100%;height:auto}
 .top a:hover{color:var(--text)}
 .top .brand{margin-right:auto;color:var(--text);font-weight:600}
 
-.hero{padding:96px 0 88px}
-.hero>div{max-width:600px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center;padding:72px 0}
 /* faint network of infrastructure, 5G and AI emblems behind every page */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/bg.svg?v=2) center/cover no-repeat;pointer-events:none}
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -82,12 +81,36 @@ footer a{color:var(--muted)}
 .namerow h1{flex:1;min-width:0;margin:0}
 .photo{flex:none;width:clamp(92px,13vw,150px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;padding:5px;border:2px solid var(--text)}
 
+/* network puzzle */
+.game{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.game[hidden]{display:none}
+.game h2{font-size:17px;margin:0 0 6px}
+.how{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tile{aspect-ratio:1;min-width:0;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:#756c6a;cursor:pointer;touch-action:manipulation}
+.tile:hover{border-color:var(--muted)}
+.tile:focus-visible{outline:2px solid var(--text);outline-offset:1px}
+.tile svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.tile .cable{stroke-width:10;stroke-linecap:butt;transform-origin:50px 50px;transition:rotate .18s}
+.tile .disc{fill:var(--bg);stroke-width:4}
+.tile .icon{stroke-width:3}
+.tile .joint{fill:currentColor;stroke:none}
+.tile.on{color:var(--text)}
+.tile.core .disc{fill:var(--text)}
+.tile.core .icon{stroke:var(--bg)}
+.won .tile{border-color:var(--text);cursor:default}
+.status{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.status p{margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+.status .btn{flex:none;padding:6px 12px;background:none;font-family:inherit;font-size:14px;cursor:pointer}
+
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
 .tags svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .tags li{display:flex;align-items:center;gap:7px;padding:3px 12px 3px 8px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted)}
 .tags svg{width:20px;height:20px;stroke-width:2.6}
 
 @media (max-width:960px){
+.hero{grid-template-columns:minmax(0,1fr)}
+.game{width:min(380px,100%);margin-inline:auto}
 body::before,.bg{opacity:.6}
 }
 @media (max-width:720px){
