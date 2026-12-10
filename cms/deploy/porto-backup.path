@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up as soon as the page content changes
+
+[Path]
+PathChanged=/var/lib/porto/content.json
+
+[Install]
+WantedBy=multi-user.target

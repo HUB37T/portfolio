@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Check backup.sh against a local stand-in for GitHub: bash cms/test_backup.sh
+set -euo pipefail
+script="$(cd "$(dirname "$0")" && pwd)/backup.sh"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+export PORTO_DATA="$tmp/data" BACKUP_HOME="$tmp/home"
+mkdir -p "$PORTO_DATA/uploads" "$PORTO_DATA/history" "$PORTO_DATA/public" "$BACKUP_HOME"
+git init -q --bare -b main "$tmp/remote.git"
+git init -q --bare -b main "$BACKUP_HOME/repo.git"
+git --git-dir="$BACKUP_HOME/repo.git" config core.bare false
+git --git-dir="$BACKUP_HOME/repo.git" config remote.origin.url "$tmp/remote.git"
+echo secret > "$PORTO_DATA/password"
+echo old > "$PORTO_DATA/history/1.json"
+echo page > "$PORTO_DATA/public/index.html"
+echo one > "$PORTO_DATA/content.json"
+
+remote() { git --git-dir="$tmp/remote.git" "$@"; }
+files() { remote ls-tree -r --name-only main | tr '\n' ' '; }
+commits() { remote rev-list --count main; }
+
+bash "$script"                                   # uploads/ still empty
+[ "$(files)" = "content.json " ]
+echo picture > "$PORTO_DATA/uploads/a.png"
+echo half > "$PORTO_DATA/uploads/b.png.tmp"
+echo two > "$PORTO_DATA/content.json"
+bash "$script"
+[ "$(files)" = "content.json uploads/a.png " ]   # no password, history, page or half-written file
+[ "$(commits)" = 2 ]
+bash "$script"                                   # nothing new, no new commit
+[ "$(commits)" = 2 ]
+
+mv "$tmp/remote.git" "$tmp/away.git"             # GitHub unreachable
+echo three > "$PORTO_DATA/content.json"
+if bash "$script" 2>/dev/null; then echo "a failed push must fail" >&2; exit 1; fi
+mv "$tmp/away.git" "$tmp/remote.git"
+bash "$script"
+[ "$(commits)" = 3 ]
+[ "$(remote show main:content.json)" = three ]
+echo "backup ok"

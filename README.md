@@ -26,6 +26,28 @@ python cms/porto.py serve --dev --data draft/cms-data
 
 Then open <http://localhost:8001/admin/>.
 
+## Content backup
+
+After every save or undo, the server pushes `content.json` and `uploads/` to a private repository, with a retry every 10 minutes. The password is not included. It is one-way: do not edit or add files in that repository on GitHub, or later pushes are rejected. Check the script with `bash cms/test_backup.sh`.
+
+Once per server, on the server, after installing the editor (below):
+
+```sh
+sudo bash /opt/porto-cms/setup-backup.sh owner/private-repo
+```
+
+Add the printed key to that repository as a deploy key with write access, then:
+
+```sh
+sudo systemctl start porto-backup
+```
+
+To restore on a new server, install the editor, then copy `content.json` and `uploads/` from a clone of the backup repository into `/var/lib/porto`, **before** running `setup-backup.sh`, and rebuild:
+
+```sh
+sudo chown -R porto:porto /var/lib/porto && sudo systemctl restart porto-admin
+```
+
 ## Preview
 
 ```sh

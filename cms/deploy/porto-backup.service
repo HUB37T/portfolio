@@ -1,0 +1,31 @@
+[Unit]
+Description=Back up hub37t.dev content to a private repository
+Wants=network-online.target
+After=network-online.target
+# does nothing until setup-backup.sh has run
+ConditionPathExists=/var/lib/porto-backup/repo.git
+
+[Service]
+Type=oneshot
+# not the editor's user: this one cannot read the password, and the editor cannot read the key
+User=porto-backup
+Group=porto-backup
+ExecStart=/usr/bin/bash /opt/porto-cms/backup.sh
+Environment=HOME=/var/lib/porto-backup
+StateDirectory=porto-backup
+StateDirectoryMode=0700
+TimeoutStartSec=300
+
+MemoryMax=128M
+CPUQuota=30%
+TasksMax=40
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

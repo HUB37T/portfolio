@@ -22,4 +22,10 @@ if ! cmp -s "$src/deploy/Caddyfile" /etc/caddy/Caddyfile; then
   install -m 644 "$src/deploy/Caddyfile" /etc/caddy/Caddyfile
   systemctl reload caddy || { cp /etc/caddy/Caddyfile.bak /etc/caddy/Caddyfile; systemctl reload caddy; exit 1; }
 fi
+id porto-backup >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin porto-backup
+install -m 644 "$src"/backup.sh "$src"/deploy/setup-backup.sh /opt/porto-cms/
+install -m 644 "$src"/deploy/porto-backup.{service,path,timer} /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable porto-backup.path porto-backup.timer
+systemctl restart porto-backup.path porto-backup.timer
 echo installed

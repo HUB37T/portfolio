@@ -1,0 +1,9 @@
+[Unit]
+Description=Retry the content backup, and catch a save made while one was running
+
+[Timer]
+OnActiveSec=1min
+OnUnitInactiveSec=10min
+
+[Install]
+WantedBy=timers.target
