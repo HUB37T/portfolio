@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>WasteNot AI · Hubert Cendana</title>
 <meta name="description" content="The AI component of the WasteNot platform, in the waste-not-app organization. My contribution: 25 commits, mostly YOLO tuning experiments, dataset audits, and preparing the model bundle.">
-<link rel="stylesheet" href="../style.css?v=10">
+<link rel="stylesheet" href="../style.css?v=12">
 </head>
 <body>
 <nav class="top wrap" aria-label="Main">
@@ -30,22 +30,22 @@
     <li>
       <h3>Photo</h3>
       <p>Images up to 5 MiB, 12 megapixels and 4096 px per side. Orientation is corrected, EXIF is stripped, and images never touch the disk.</p>
-      <figure><a href="../img/wastenot-flow.webp"><img src="../img/wastenot-flow.webp" alt="The whole flow in the local browser demo: photo, confirmation, advice." loading="lazy"></a><figcaption>The whole flow in the local browser demo: photo, confirmation, advice.</figcaption></figure>
+      <figure><a href="../img/wastenot-flow.webp?v=2"><img src="../img/wastenot-flow.webp?v=2" alt="The whole flow in the local browser demo: photo, confirmation, advice." loading="lazy"></a><figcaption>The whole flow in the local browser demo: photo, confirmation, advice.</figcaption></figure>
     </li>
     <li>
       <h3>YOLO11</h3>
       <p>A YOLO11 waste model with a COCO11s companion (88 labels, 640 px input) finds candidate objects on the CPU. Checkpoints are verified by SHA-256 at startup. Low scores and unknown classes fall back to manual selection.</p>
-      <figure><a href="../img/wastenot-detect.webp"><img src="../img/wastenot-detect.webp" alt="Two candidates: bottle (89%) and person (78%). Both still need a human check." loading="lazy"></a><figcaption>Two candidates: bottle (89%) and person (78%). Both still need a human check.</figcaption></figure>
+      <figure><a href="../img/wastenot-detect.webp?v=2"><img src="../img/wastenot-detect.webp?v=2" alt="Four candidates: cup or mug (84%), person (80% and 38%) and mobile phone (29%). Each still needs a human check." loading="lazy"></a><figcaption>Four candidates: cup or mug (84%), person (80% and 38%) and mobile phone (29%). Each still needs a human check.</figcaption></figure>
     </li>
     <li>
       <h3>Confirmation</h3>
       <p>Every candidate still needs the user's confirmation before the system recommends anything.</p>
-      <figure><a href="../img/wastenot-confirm.webp"><img src="../img/wastenot-confirm.webp" alt="The user states the material, cleanliness and condition." loading="lazy"></a><figcaption>The user states the material, cleanliness and condition.</figcaption></figure>
+      <figure><a href="../img/wastenot-confirm.webp?v=2"><img src="../img/wastenot-confirm.webp?v=2" alt="The user states the material, cleanliness and condition." loading="lazy"></a><figcaption>The user states the material, cleanliness and condition.</figcaption></figure>
     </li>
     <li>
       <h3>Guides + Gemini</h3>
       <p>Allowed methods come from published, unexpired guides. Gemini only sees object metadata and guide evidence, never photos or account data. Without a key, the worker falls back to the reviewed rules.</p>
-      <figure><a href="../img/wastenot-advice.webp"><img src="../img/wastenot-advice.webp" alt="In this run Gemini could not be reached, so the guide rules answered. The demo uses draft guides." loading="lazy"></a><figcaption>In this run Gemini could not be reached, so the guide rules answered. The demo uses draft guides.</figcaption></figure>
+      <figure><a href="../img/wastenot-advice.webp"><img src="../img/wastenot-advice.webp" alt="From an earlier run with a PET bottle. Gemini could not be reached, so the guide rules answered. The demo uses draft guides." loading="lazy"></a><figcaption>From an earlier run with a PET bottle. Gemini could not be reached, so the guide rules answered. The demo uses draft guides.</figcaption></figure>
     </li>
     <li>
       <h3>One method</h3>
@@ -57,6 +57,6 @@
 </section>
 </main>
 <footer class="wrap"><span>Hubert Cendana</span><a href="https://www.linkedin.com/in/hubert-cendana">LinkedIn</a><a href="https://github.com/HUB37T">GitHub</a></footer>
-<script src="../bg.js?v=1"></script>
+<script src="../bg.js?v=3"></script>
 </body>
 </html>
