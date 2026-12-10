@@ -16,3 +16,5 @@ repo add -- content.json uploads ':(exclude)uploads/*.tmp'
 repo diff --cached --quiet || repo commit -qm "Save from the admin page"
 # pushed even when nothing is new, so a push that failed earlier is retried
 repo push -q origin HEAD:main
+# saved again meanwhile: go once more, the path unit does not see changes made while this runs
+repo diff --quiet -- content.json || exec bash "${BASH_SOURCE[0]}"

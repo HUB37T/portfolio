@@ -37,4 +37,15 @@ mv "$tmp/away.git" "$tmp/remote.git"
 bash "$script"
 [ "$(commits)" = 3 ]
 [ "$(remote show main:content.json)" = three ]
+
+cat > "$tmp/remote.git/hooks/pre-receive" <<'EOF'
+#!/bin/sh
+# save again while the first push is under way
+[ -e "$PORTO_DATA/again" ] || { touch "$PORTO_DATA/again"; echo five > "$PORTO_DATA/content.json"; }
+EOF
+chmod +x "$tmp/remote.git/hooks/pre-receive"
+echo four > "$PORTO_DATA/content.json"
+bash "$script"
+[ "$(remote show main:content.json)" = five ]
+[ "$(commits)" = 5 ]
 echo "backup ok"
