@@ -14,7 +14,7 @@ const SECTIONS = [
     field("title", "Judul"),
     field("image", "Gambar", "image"),
     field("alt", "Deskripsi gambar (untuk pembaca layar)"),
-    field("tags", "Label", "tags", { choices: ["AI/ML", "Computer Vision"] }),
+    field("tags", "Label", "tags", { choices: ["AI/ML", "Computer Vision", "5G", "Network Infrastructure"] }),
     field("text", "Keterangan", "long"),
     field("stack", "Stack"),
     field("walkthrough", "Halaman walkthrough (contoh: rain/, kosongkan kalau tidak ada)"),

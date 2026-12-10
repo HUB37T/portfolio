@@ -2,6 +2,7 @@
 import base64
 import copy
 import json
+import re
 import sys
 import tempfile
 import threading
@@ -56,6 +57,12 @@ bare = {"title": "New", "image": "uploads/abc.jpg", "text": "Words", "tags": []}
 page = porto.render(changed(lambda c: c["projects"].append(bare)))
 assert '<a class="cover" href="uploads/abc.jpg">' in page and "<h3>New</h3>" in page
 assert "Portfolio with a walkthrough of three projects." in page
+
+# every label the editor offers is one the server accepts and draws
+choices = json.loads(re.search(r'"tags", \{ choices: (\[[^\]]*\])', (porto.HERE / "admin.js").read_text(encoding="utf-8")).group(1))
+assert choices == list(porto.TAGS) == ["AI/ML", "Computer Vision", "5G", "Network Infrastructure"]
+page = porto.render(changed(lambda c: c["projects"][0].update(tags=choices)))
+assert all(f"</svg>{tag}</li>" in page for tag in choices)
 
 # ---------------------------------------------------------------- over HTTP
 

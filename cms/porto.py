@@ -98,6 +98,8 @@ def validate(value, spec=SCHEMA, where="isi"):
 TAGS = {
     "AI/ML": '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="flow" d="M13 11 23 16M13 23 23 18M13 25 23 30M13 37 23 32M29 18 37 23M29 30 37 25"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="24" r="3.5"/><circle cx="10" cy="38" r="3.5"/><circle cx="26" cy="17" r="3.5"/><circle cx="26" cy="31" r="3.5"/><circle cx="40" cy="24" r="3.5"/></svg>',
     "Computer Vision": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16V7h9M32 7h9v9M41 32v9h-9M16 41H7v-9"/><path class="flow" d="M10 24c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10s-10-3-14-10z"/><circle cx="24" cy="24" r="4.5"/></svg>',
+    "5G": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 42 24 19l8 23M19 34h10"/><circle cx="24" cy="15" r="3"/><path class="flow" d="M17 22a10 10 0 0 1 0-14M31 8a10 10 0 0 1 0 14M11 27a18 18 0 0 1 0-24M37 3a18 18 0 0 1 0 24"/></svg>',
+    "Network Infrastructure": '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="flow" d="M24 17v8M10 33v-8h28v8M24 25v8"/><rect x="18" y="7" width="12" height="10" rx="2"/><rect x="5" y="33" width="10" height="9" rx="2"/><rect x="19" y="33" width="10" height="9" rx="2"/><rect x="33" y="33" width="10" height="9" rx="2"/></svg>',
 }
 
 
