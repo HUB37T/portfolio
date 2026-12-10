@@ -61,6 +61,23 @@ h3 a:hover{text-decoration:underline}
 .skills dt{color:var(--muted)}
 .skills dd{margin:0}
 
+.more,.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:20px}
+.more article{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.more h3,.certs h3{font-size:18px}
+.more p{margin:0 0 12px}
+.more p:last-child{margin:0}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline>li{display:grid;grid-template-columns:220px 1fr;gap:6px 24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.timeline>li:first-child{padding-top:0}
+.timeline p{margin:0}
+.timeline h3{font-size:19px;margin:0 0 4px}
+.when,.timeline .org,.certs span{color:var(--muted);font-size:15px}
+.timeline ul{margin:10px 0 0;padding-left:18px;max-width:68ch}
+.certs{gap:32px}
+.certs ul{list-style:none;margin:0;padding:0}
+.certs li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.certs span{white-space:nowrap}
+
 .steps{list-style:none;counter-reset:step;margin:0;padding:0}
 .steps li{counter-increment:step;position:relative;padding-left:60px}
 .steps li+li{margin-top:52px}
@@ -118,13 +135,14 @@ footer a{color:var(--muted)}
 body::before,.bg,body.scrolled .bg{opacity:.24;-webkit-mask-image:none;mask-image:none}
 }
 @media (max-width:720px){
-.top{column-gap:16px;font-size:14px}
+.top{column-gap:clamp(8px,3vw,16px);font-size:14px}
+.top .brand{width:100%}
 .hero{padding:44px 0 56px}
 .namerow{gap:16px}
 .photo{width:min(92px,22vw)}
 section{padding:48px 0}
 .project{grid-template-columns:1fr;gap:20px}
-.skills div{grid-template-columns:1fr}
+.skills div,.timeline>li{grid-template-columns:1fr}
 .steps li{padding-left:0}
 .steps li::before{position:static;margin-bottom:12px}
 }
