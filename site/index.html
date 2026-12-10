@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}}catch(e){}</script>
+<title>Hubert Cendana (HUB37T)</title>
+<meta name="description" content="Hubert Cendana: AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN. Portfolio with a walkthrough of three projects.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header>
+  <button class="themebtn" id="themeBtn" type="button"></button>
+  <p class="tag">HUB37T</p>
+  <h1>Hubert Cendana</h1>
+  <p class="sub">AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN</p>
+  <div class="route" aria-hidden="true"><i></i></div>
+</header>
+
+<section id="about">
+  <h2><span class="fig">ABOUT</span>Hello</h2>
+  <p class="lede">I'm a Computer Science undergraduate interested in how networks and AI work together. I have hands-on experience with network deployment, system configuration, 5G infrastructure, and Edge AI through AI-RAN. My projects include an MLOps pipeline for rain prediction in Malang and computer vision applications for waste detection and vehicle tracking. I'm especially curious about what it takes to run AI reliably at the network edge.</p>
+  <noscript><p class="note">This page needs JavaScript to list the projects. The same content is on <a href="https://github.com/HUB37T">github.com/HUB37T</a>.</p></noscript>
+</section>
+
+<section id="projects"><h2><span class="fig">PROJECTS</span>Open one to walk through it</h2><div class="cards" id="projectList"></div></section>
+<section id="focus"><h2><span class="fig">FIG. 04</span>Areas of focus</h2><div id="focusMap"></div></section>
+
+<section>
+  <div class="cols">
+    <div><h2><span class="fig">FIG. 05</span>Toolbox</h2>
+      <div class="grp"><small>ML + VISION</small><span>scikit-learn · YOLO · ByteTrack · Gemini</span></div>
+      <div class="grp"><small>MLOPS</small><span>MLflow · DVC · GitHub Actions · Docker</span></div>
+      <div class="grp"><small>BACKEND + WEB</small><span>FastAPI · Streamlit · React · Vite</span></div>
+      <div class="grp"><small>LANGUAGES</small><span>Python · TypeScript</span></div>
+    </div>
+    <div><h2><span class="fig">FIG. 06</span>Open question</h2>
+      <p class="q">What does it take to run AI reliably at the network edge?</p>
+      <p class="thr">THREADS I'M PULLING ON</p>
+      <ul class="chain">
+        <li>Network deployment, system config</li>
+        <li>5G infrastructure</li>
+        <li>KV cache transfer between gNBs<small>in 5G infrastructure</small></li>
+        <li>Edge AI through AI-RAN</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer><span><b>HUB37T</b> / index.html</span><span><a href="https://github.com/HUB37T">GitHub profile</a></span></footer>
+</main>
+<script src="common.js"></script>
+<script>
+"use strict";
+const [$projectList, $focusMap] = ["projectList", "focusMap"].map((id) => document.getElementById(id));
+const FOCUS = [
+  { n: "AI/ML", s: "Rain Prediction", shown: true, d: "An MLOps pipeline from weather data to a served prediction, and a YOLO plus Gemini recommendation system grounded in reviewed guides.", go: ["rain", "waste"] },
+  { n: "Computer Vision", s: "WasteNot AI · TRAQ", shown: true, d: "YOLO11 object detection for waste, and YOLO with ByteTrack for counting vehicles and indicating congestion.", go: ["waste", "traq"] },
+  { n: "Network Infrastructure", s: "deployment, config", shown: false, d: "Hands-on experience with network deployment and system configuration." },
+  { n: "5G", s: "infrastructure", shown: false, d: "Hands-on experience with 5G infrastructure. One thread I'm pulling on: KV cache transfer between gNBs in 5G infrastructure." },
+  { n: "AI-RAN", s: "Edge AI", shown: false, d: "Hands-on experience with Edge AI through AI-RAN. My open question: what does it take to run AI reliably at the network edge?" },
+];
+
+PROJECTS.forEach((p) => {
+  const [img, alt] = p.cover;
+  const btn = (cls, href, textContent) => el("a", { className: cls, href, textContent });
+  $projectList.append(el("article", { className: "card", id: p.id },
+    el("a", { href: p.url }, el("img", { src: `img/${img}.webp`, alt })),
+    el("div", {}, el("h3", {}, el("a", { href: p.url, textContent: p.name })),
+      el("p", { className: "lede", textContent: p.lede }), el("p", { className: "stack", textContent: "Stack: " + p.stack }),
+      el("div", { className: "actions" }, btn("btn fill", p.url, "Walkthrough →"),
+        ...(p.demo ? [btn("btn", p.demo, "Live demo ↗")] : []), btn("btn", p.repo, "Code ↗")))));
+});
+
+{
+  const names = Object.fromEntries(PROJECTS.map((p) => [p.id, p.name]));
+  const items = FOCUS.map((f) => ({ name: f.n, sub: f.s, dashed: !f.shown, d: f.d, go: f.go }));
+  const [ol, detail] = stepper(items, (it) => {
+    const out = [kicker(it.dashed ? "HANDS-ON EXPERIENCE" : "SHOWN IN THE PROJECTS ABOVE"), el("p", { textContent: it.d })];
+    if (it.go) out.push(el("div", { className: "links" }, ...it.go.map((id) => el("a", { href: PROJECTS.find((p) => p.id === id).url, textContent: "→ " + names[id] }))));
+    return out;
+  });
+  $focusMap.append(ol, detail);
+}
+
+</script>
+</body>
+</html>
