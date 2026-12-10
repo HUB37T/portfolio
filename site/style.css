@@ -72,6 +72,10 @@ footer span{margin-right:auto}
 footer::before{content:"";width:12px;height:12px;margin-right:36px;border-radius:50%;background:var(--muted);box-shadow:18px 0 var(--muted),36px 0 var(--muted)}
 footer a{color:var(--muted)}
 
+.namerow{display:flex;align-items:center;gap:24px;margin-bottom:18px}
+.namerow h1{flex:1;min-width:0;margin:0}
+.photo{flex:none;width:clamp(92px,13vw,150px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;padding:5px;border:2px solid var(--text)}
+
 /* emblem map */
 .map{position:relative;aspect-ratio:1;--medal:76px}
 .wires{position:absolute;inset:0;width:100%;height:100%}
@@ -109,6 +113,8 @@ footer a{color:var(--muted)}
 .top{column-gap:16px;font-size:14px}
 .hero{padding:44px 0 56px}
 .map{--medal:62px}
+.namerow{gap:16px}
+.photo{width:min(92px,22vw)}
 .emblem{width:92px;font-size:12px}
 section{padding:48px 0}
 .project{grid-template-columns:1fr;gap:20px}
