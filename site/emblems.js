@@ -6,8 +6,6 @@ function pick(area) {
   document.querySelectorAll(".panel > div").forEach((d) => { d.hidden = d.dataset.area !== area; });
   document.querySelectorAll(".wires line").forEach((l) => l.classList.toggle("on", l.dataset.ends.split(" ").includes(area)));
 }
-emblems.forEach((e) => {
-  e.addEventListener("click", () => pick(e.dataset.area));
-  e.addEventListener("pointerenter", (ev) => { if (ev.pointerType === "mouse") pick(e.dataset.area); });
-});
+// Click only: selecting on hover swapped the panel while the mouse travelled to its links.
+emblems.forEach((e) => e.addEventListener("click", () => pick(e.dataset.area)));
 pick("ai");
