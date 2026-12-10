@@ -13,13 +13,16 @@ python -m http.server 8765 --directory site
 
 ## Deploy
 
-The server serves `/var/www/porto` with Caddy. Replace `user@host` with your own.
-The `chmod` matters when copying from Windows, otherwise folders are not readable by the web server.
+Caddy on the server serves `/var/www/porto`. Replace `user@host` with your own, and run the two commands from the repository root.
 
 ```sh
-scp -r site/* user@host:/var/www/porto/
+scp -r site user@host:porto-new
 ```
 
 ```sh
-ssh user@host "chmod -R u=rwX,go=rX /var/www/porto"
+ssh user@host "chmod -R u=rwX,go=rX porto-new && sudo rm -rf /var/www/porto.old && sudo mv /var/www/porto /var/www/porto.old && sudo mv porto-new /var/www/porto"
 ```
+
+The previous version stays in `/var/www/porto.old` for rollback. The `chmod` matters when copying from Windows, otherwise the web server cannot read the folders.
+
+Cloudflare caches CSS and JavaScript: when you change one, raise the `?v=` number where the HTML files load it.
