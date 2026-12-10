@@ -1,0 +1,30 @@
+[Unit]
+Description=hub37t.dev content editor
+After=network.target
+
+[Service]
+User=porto
+Group=porto
+ExecStart=/usr/bin/python3 -B /opt/porto-cms/porto.py serve
+StateDirectory=porto
+StateDirectoryMode=0755
+UMask=0022
+Restart=on-failure
+RestartSec=5
+
+MemoryMax=128M
+CPUQuota=30%
+TasksMax=40
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

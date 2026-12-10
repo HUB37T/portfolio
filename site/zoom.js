@@ -41,7 +41,7 @@ function dismiss() {
 }
 
 document.addEventListener("click", (event) => {
-  const link = event.target.closest('a[href*=".webp"]');
+  const link = event.target.closest('a[href*=".webp"], a[href^="uploads/"]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return; // keep "open in new tab"
   event.preventDefault();
   stop();

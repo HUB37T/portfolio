@@ -1,0 +1,223 @@
+{
+  "profile": {
+    "photo": "img/hubert.webp?v=3",
+    "role": "AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN",
+    "bio": "I'm a Computer Science undergraduate interested in how networks and AI work together. I have hands-on experience with network deployment, system configuration, 5G infrastructure, and Edge AI through AI-RAN. My projects include an MLOps pipeline for rain prediction in Malang and computer vision applications for waste detection and vehicle tracking. I'm especially curious about what it takes to run AI reliably at the network edge."
+  },
+  "projects": [
+    {
+      "title": "MLOps Rain Prediction",
+      "image": "img/rain-dashboard.webp?v=2",
+      "alt": "Rain risk dashboard showing a 46.0% chance of rain in the next three hours",
+      "tags": [
+        "AI/ML"
+      ],
+      "text": "An experimental system that estimates the chance of rain over the next three hours in the city of Malang. It is not an official weather warning.",
+      "stack": "Python, scikit-learn, MLflow, DVC, FastAPI, React, TypeScript, Vite, Docker Compose, GitHub Actions",
+      "walkthrough": "rain/",
+      "demo": "",
+      "source": "https://github.com/HUB37T/MLOps-Rain-Prediction"
+    },
+    {
+      "title": "WasteNot AI",
+      "image": "img/wastenot-detect.webp?v=2",
+      "alt": "A plastic cup held up to the camera, boxed and labelled by the detector",
+      "tags": [
+        "AI/ML",
+        "Computer Vision"
+      ],
+      "text": "The AI component of the WasteNot platform, in the waste-not-app organization. My contribution: 25 commits, mostly YOLO tuning experiments, dataset audits, and preparing the model bundle.",
+      "stack": "Python, FastAPI, YOLO11 (Ultralytics), Gemini, Docker",
+      "walkthrough": "wastenot/",
+      "demo": "",
+      "source": "https://github.com/waste-not-app/waste-not-ai"
+    },
+    {
+      "title": "TRAQ / Vehicle Tracking",
+      "image": "img/traq-congestion.webp",
+      "alt": "Traffic camera frame with boxed vehicles, a counting line and a congestion indication",
+      "tags": [
+        "Computer Vision"
+      ],
+      "text": "Counts cars, motorcycles, buses and trucks crossing a virtual line in fixed-camera footage, and shows a congestion indication. Built as the final project for a Digital Image Processing and Computer Vision course.",
+      "stack": "Python, YOLO, ByteTrack, Streamlit",
+      "walkthrough": "traq/",
+      "demo": "https://pred-autoscaler.bccdev.id/vehicle-tracking/demo/",
+      "source": "https://github.com/HUB37T/Vehicle-Tracking"
+    }
+  ],
+  "work": [
+    {
+      "title": "Multi-site enterprise network",
+      "image": "img/work-gns3.webp",
+      "width": 1600,
+      "height": 1250,
+      "alt": "GNS3 topology: a headquarters router linking sales, factory, data center, operator and franchise networks",
+      "text": "A GNS3 simulation built as the final project of a computer networking internship: static routing, multi-area OSPF, BGP, VLANs, DHCP, NAT, ACLs and IPv6 with SLAAC.",
+      "stack": "GNS3",
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "title": "ICN practicum LMS",
+      "image": "img/work-lms.webp",
+      "width": 1222,
+      "height": 1287,
+      "alt": "ICN practicum portal with a photo of lab members and the active practicum modules",
+      "text": "Co-developed a learning management system for the ICN laboratory on the open-source ClassroomIO platform: classes, attendance, assignments and grading, with role-based access and audit logging.",
+      "stack": "TypeScript, SvelteKit, Hono, PostgreSQL, Docker, Playwright, n8n",
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "title": "Beyond Connectivity",
+      "image": "img/work-imdi.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Beyond Connectivity dashboard: diagnostic profiles, a priority map of Indonesia and the largest gaps",
+      "text": "A dashboard comparing digital infrastructure with digital empowerment across 514 Indonesian regions. Honorable Mention, Data Analytics Dash, COMPFEST 18 (2026).",
+      "stack": "Tableau",
+      "link": "https://public.tableau.com/app/profile/hubert.cendana/viz/BEYOND_CONNECTIVITY/01DIAGNOSE",
+      "linkLabel": "Open the dashboard"
+    }
+  ],
+  "experience": [
+    {
+      "when": "Dec 2025 to present",
+      "title": "Education Division Coordinator and Infrastructure Research Member",
+      "org": "Information Centric Network (ICN), Universitas Brawijaya",
+      "points": [
+        "Coordinate lab activities for the Operating Systems and Computer Network practicum, and updated their modules.",
+        "Ran a network deployment sharing session for 35+ participants.",
+        "Mentored participants at ICampN, a three-day program on network deployment, virtualization and IoT."
+      ],
+      "photos": []
+    },
+    {
+      "when": "26 to 30 Oct 2026",
+      "title": "APIE Camp #11, Kathmandu",
+      "org": "SOI Asia and Tribhuvan University",
+      "points": [
+        "Hands-on labs on campus network deployment with VLANs and OSPF, network virtualization, DNS and IoT.",
+        "Visited DataHub, a data center in Kathmandu, to see how production network infrastructure is operated."
+      ],
+      "photos": [
+        {
+          "image": "img/apie-banner.webp",
+          "width": 720,
+          "height": 720,
+          "alt": "Hubert in front of the APIE Camp #11 banner in Kathmandu"
+        },
+        {
+          "image": "img/apie-group.webp",
+          "width": 1200,
+          "height": 800,
+          "alt": "Participants and organisers at the APIE Camp #11 closing ceremony"
+        },
+        {
+          "image": "img/apie-certificate.webp",
+          "width": 1200,
+          "height": 800,
+          "alt": "Hubert receiving the APIE Camp certificate"
+        }
+      ]
+    },
+    {
+      "when": "Aug 2024 to Aug 2027 (expected)",
+      "title": "Bachelor of Informatics Engineering",
+      "org": "Universitas Brawijaya, Malang. GPA 3.94 of 4.00",
+      "points": [
+        "Practicum teaching assistant for Basic Programming, Operating Systems and Computer Network, supporting 90+ students."
+      ],
+      "photos": []
+    }
+  ],
+  "certificates": [
+    {
+      "group": "Cisco Networking Academy",
+      "items": [
+        {
+          "title": "CCNA: Introduction to Networks",
+          "url": "https://www.credly.com/badges/9e3feb67-46fb-48a7-9efa-4e182e1a8fea/public_url",
+          "date": "Aug 2026",
+          "badge": "img/badge-ccna-itn.webp"
+        },
+        {
+          "title": "CCNA: Switching, Routing, and Wireless Essentials",
+          "url": "https://www.credly.com/badges/e890ddb8-3840-4dc1-8ec8-cf2e4a2601eb/public_url",
+          "date": "Aug 2026",
+          "badge": "img/badge-ccna-srwe.webp"
+        },
+        {
+          "title": "CCNA: Enterprise Networking, Security, and Automation",
+          "url": "https://www.credly.com/badges/dd8dd1d9-0e75-466d-96bb-79bfba28895b/public_url",
+          "date": "Sep 2026",
+          "badge": "img/badge-ccna-ensa.webp"
+        }
+      ]
+    },
+    {
+      "group": "SOI Asia, APIE program",
+      "items": [
+        {
+          "title": "Understanding the Internet",
+          "url": "https://inxignia-backpack.soi.asia/public/assertions/PLK9jo34SFGfAJzZgXWcYg",
+          "date": "Feb 2026",
+          "badge": "img/badge-soi-uti.webp"
+        },
+        {
+          "title": "Operating the Internet",
+          "url": "https://inxignia-backpack.soi.asia/public/assertions/wIZ42-OIT9uLuH-G8F1lmA",
+          "date": "Mar 2026",
+          "badge": "img/badge-soi-oti.webp"
+        },
+        {
+          "title": "APIE e-Workshop",
+          "url": "https://inxignia-backpack.soi.asia/public/assertions/1QpAl9RdS6WUnDNJ9PFGwA",
+          "date": "Apr 2026",
+          "badge": "img/badge-apie-workshop.webp"
+        },
+        {
+          "title": "APIE Camp",
+          "url": "https://inxignia-backpack.soi.asia/public/assertions/RCDxTe2iTtCeiqYHeAbwNg",
+          "date": "Nov 2026",
+          "badge": "img/badge-apie-camp.webp"
+        }
+      ]
+    }
+  ],
+  "research": {
+    "question": "What does it take to run AI reliably at the network edge?",
+    "topic": "Currently looking into KV cache transfer between gNBs in 5G infrastructure."
+  },
+  "skills": [
+    {
+      "group": "Networks and edge",
+      "items": "Network deployment, system configuration, 5G infrastructure, Edge AI through AI-RAN"
+    },
+    {
+      "group": "Network tools",
+      "items": "GNS3, Cisco Packet Tracer, FRRouting, Open vSwitch, Wireshark, Open5GS, UERANSIM"
+    },
+    {
+      "group": "Protocols",
+      "items": "OSPF, BGP, VLANs, IPv4 and IPv6, DHCP, NAT, ACLs"
+    },
+    {
+      "group": "ML and vision",
+      "items": "NumPy, pandas, TensorFlow, scikit-learn, YOLO, OpenCV, ByteTrack, DeepSORT, Gemini"
+    },
+    {
+      "group": "MLOps and infrastructure",
+      "items": "Linux, SSH, Docker, Docker Compose, GitHub Actions, DVC, MLflow, Prometheus, Grafana"
+    },
+    {
+      "group": "Backend and web",
+      "items": "FastAPI, Streamlit, React, Vite"
+    },
+    {
+      "group": "Languages",
+      "items": "Python, Java, SQL, TypeScript"
+    }
+  ]
+}

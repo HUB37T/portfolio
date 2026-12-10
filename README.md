@@ -1,9 +1,30 @@
 # portfolio
 
 Source of [hub37t.dev](https://hub37t.dev): one home page and a step-by-step walkthrough for each of three projects.
-Plain HTML and CSS in `site/`, dark theme, with no build step. Three scripts: `site/zoom.js` opens pictures in a pop-up, `site/bg.js` lets the network background (`site/img/bg.svg`) react to the pointer (emblems can be dragged with a mouse) and fade on scroll, and `site/game.js` is the network puzzle on the home page (check its logic with `node test_game.js`).
+Plain HTML and CSS in `site/`, dark theme. Three scripts: `site/zoom.js` opens pictures in a pop-up, `site/bg.js` lets the network background (`site/img/bg.svg`) react to the pointer (emblems can be dragged with a mouse) and fade on scroll, and `site/game.js` is the network puzzle on the home page (check its logic with `node test_game.js`).
 
-Project text lives in the HTML pages. It is taken from the project repositories, and the other work, experience, certificates and skills on the home page come from Hubert's CV; photos, badges and screenshots there were supplied by Hubert. Keep it that way when editing. `site/sitemap.xml` lists the pages; add new ones there.
+Walkthrough text lives in the HTML pages; home page text lives in the editor's content (see below). Project text is taken from the project repositories, and the other work, experience, certificates and skills on the home page come from Hubert's CV; photos, badges and screenshots there were supplied by Hubert. Keep it that way when editing. `site/sitemap.xml` lists the pages; add new ones there.
+
+## Editing the home page
+
+`cms/` is a one-user editor served at `/admin`: Python standard library only. It builds the home page from `cms/template.html` and a content file.
+
+- The live content is `content.json` in `/var/lib/porto` on the server. `cms/content.json` only seeds a new installation, and `site/index.html` is that seed rendered.
+- To change the layout, edit `cms/template.html` (or the render functions in `cms/porto.py`), then run `python cms/porto.py render`. Never edit `site/index.html` by hand.
+- Keep the files in `site/img/` that the live content points to.
+- Check with `python cms/test_porto.py`.
+
+Try it on your own computer (log in as `admin`):
+
+```sh
+python cms/porto.py set-password --data draft/cms-data
+```
+
+```sh
+python cms/porto.py serve --dev --data draft/cms-data
+```
+
+Then open <http://localhost:8001/admin/>.
 
 ## Preview
 
@@ -13,7 +34,7 @@ python -m http.server 8765 --directory site
 
 ## Deploy
 
-Caddy on the server serves `/var/www/porto`. Replace `user@host` with your own, and run the two commands from the repository root.
+Caddy on the server serves `/var/www/porto`, except the home page, `/uploads` and `/admin`, which belong to the editor. Replace `user@host` with your own, and run the two commands from the repository root.
 
 ```sh
 scp -r site user@host:porto-new
@@ -24,5 +45,27 @@ ssh user@host "chmod -R u=rwX,go=rX porto-new && sudo rm -rf /var/www/porto.old 
 ```
 
 The previous version stays in `/var/www/porto.old` for rollback. The `chmod` matters when copying from Windows, otherwise the web server cannot read the folders.
+
+Then install or update the editor, which also rebuilds the home page from the saved content:
+
+```sh
+scp -r cms user@host:porto-cms-new
+```
+
+```sh
+ssh user@host "sudo bash porto-cms-new/deploy/install.sh && rm -rf porto-cms-new"
+```
+
+The first time, set the password on the server:
+
+```sh
+ssh -t user@host "sudo -u porto python3 -B /opt/porto-cms/porto.py set-password"
+```
+
+Back up the content before changing the server:
+
+```sh
+scp -r user@host:/var/lib/porto/content.json user@host:/var/lib/porto/uploads draft/backup
+```
 
 Cloudflare caches CSS: when you change `style.css` or `bg.js`, raise the `?v=` number where the HTML files load it.
