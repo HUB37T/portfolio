@@ -12,6 +12,11 @@ repo() {
 }
 
 cd "$data"
+repo fetch -q origin
+# a rebuilt server starts with no history: continue from what is already backed up
+if ! repo rev-parse -q --verify HEAD >/dev/null && repo rev-parse -q --verify origin/main >/dev/null; then
+  repo reset -q origin/main
+fi
 repo add -- content.json uploads ':(exclude)uploads/*.tmp'
 repo diff --cached --quiet || repo commit -qm "Save from the admin page"
 # pushed even when nothing is new, so a push that failed earlier is retried

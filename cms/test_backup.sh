@@ -7,9 +7,14 @@ trap 'rm -rf "$tmp"' EXIT
 export PORTO_DATA="$tmp/data" BACKUP_HOME="$tmp/home"
 mkdir -p "$PORTO_DATA/uploads" "$PORTO_DATA/history" "$PORTO_DATA/public" "$BACKUP_HOME"
 git init -q --bare -b main "$tmp/remote.git"
-git init -q --bare -b main "$BACKUP_HOME/repo.git"
-git --git-dir="$BACKUP_HOME/repo.git" config core.bare false
-git --git-dir="$BACKUP_HOME/repo.git" config remote.origin.url "$tmp/remote.git"
+# the same settings setup-backup.sh makes
+new_clone() {
+  git init -q --bare -b main "$BACKUP_HOME/repo.git"
+  git --git-dir="$BACKUP_HOME/repo.git" config core.bare false
+  git --git-dir="$BACKUP_HOME/repo.git" config remote.origin.url "$tmp/remote.git"
+  git --git-dir="$BACKUP_HOME/repo.git" config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+}
+new_clone
 echo secret > "$PORTO_DATA/password"
 echo old > "$PORTO_DATA/history/1.json"
 echo page > "$PORTO_DATA/public/index.html"
@@ -48,4 +53,13 @@ echo four > "$PORTO_DATA/content.json"
 bash "$script"
 [ "$(remote show main:content.json)" = five ]
 [ "$(commits)" = 5 ]
+
+export BACKUP_HOME="$tmp/rebuilt"                # a new server: no history yet, same remote
+new_clone
+bash "$script"                                   # restored content, nothing new
+[ "$(commits)" = 5 ]
+echo six > "$PORTO_DATA/content.json"
+bash "$script"
+[ "$(commits)" = 6 ]
+[ "$(files)" = "content.json uploads/a.png " ]
 echo "backup ok"
