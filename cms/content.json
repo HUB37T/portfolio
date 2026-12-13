@@ -42,7 +42,7 @@
       "text": "Counts cars, motorcycles, buses and trucks crossing a virtual line in fixed-camera footage, and shows a congestion indication. Built as the final project for a Digital Image Processing and Computer Vision course.",
       "stack": "Python, YOLO, ByteTrack, Streamlit",
       "walkthrough": "traq/",
-      "demo": "https://pred-autoscaler.bccdev.id/vehicle-tracking/demo/",
+      "demo": "",
       "source": "https://github.com/HUB37T/Vehicle-Tracking"
     }
   ],

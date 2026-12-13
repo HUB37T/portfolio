@@ -34,10 +34,18 @@
   <h1>TRAQ / Vehicle Tracking</h1>
   <ul class="tags"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16V7h9M32 7h9v9M41 32v9h-9M16 41H7v-9"/><path class="flow" d="M10 24c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10s-10-3-14-10z"/><circle cx="24" cy="24" r="4.5"/></svg>Computer Vision</li></ul>
   <p class="bio">Counts cars, motorcycles, buses and trucks crossing a virtual line in fixed-camera footage, and shows a congestion indication. Built as the final project for a Digital Image Processing and Computer Vision course.</p>
-  <div class="actions"><a class="btn primary" href="https://pred-autoscaler.bccdev.id/vehicle-tracking/demo/">Try the live demo</a><a class="btn" href="https://github.com/HUB37T/Vehicle-Tracking">Source code</a></div>
-  <p class="note">The live demo runs on a separate shared server. Its interface is in Indonesian. Pick one of the built-in sample clips (“Sumber video”); if you upload your own, keep it short, about 720p, and know that the server stores it. Faces and plates in these screenshots are blurred.</p>
+  <div class="actions"><a class="btn primary" href="#results">Watch the results</a><a class="btn" href="https://github.com/HUB37T/Vehicle-Tracking">Source code</a></div>
+  <p class="note">The app’s interface is in Indonesian. Faces and plates in the screenshots and videos here are blurred.</p>
   <p class="stack">Python, YOLO, ByteTrack, Streamlit</p>
 </header>
+<section class="wrap">
+  <h2 id="results">Results</h2>
+  <div class="clips">
+    <figure><video src="counting.mp4" poster="counting.jpg" controls muted loop playsinline preload="none" aria-label="Annotated video: vehicles counted as they cross one line over both carriageways"></video><figcaption>Counting in both directions: one line across both carriageways, 24 crossings (14 A→B, 10 B→A) in 15 seconds.</figcaption></figure>
+    <figure><video src="congestion.mp4" poster="congestion.jpg" controls muted loop playsinline preload="none" aria-label="Annotated video: the congestion indicator on a queue of vehicles"></video><figcaption>Congestion: the zone on the queued side is flagged “INDIKASI MACET” (congestion indicated) from second 3.</figcaption></figure>
+  </div>
+  <p class="note">Output of the pipeline on two 15-second clips; the blurring was added afterwards.</p>
+</section>
 <section class="wrap">
   <h2>How it works</h2>
   <ol class="steps">
