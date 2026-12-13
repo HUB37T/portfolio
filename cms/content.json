@@ -53,8 +53,9 @@
       "width": 1600,
       "height": 1250,
       "alt": "GNS3 topology: a headquarters router linking sales, factory, data center, operator and franchise networks",
-      "text": "A GNS3 simulation built as the final project of a computer networking internship: static routing, multi-area OSPF, BGP, VLANs, DHCP, NAT, ACLs and IPv6 with SLAAC.",
+      "text": "A GNS3 simulation built as the final project of a computer networking internship: multi-area OSPF, BGP, VLANs, DHCP, NAT and IPv6 with SLAAC.",
       "stack": "GNS3",
+      "walkthrough": "network/",
       "link": "https://hub37t.dev/docs/multi-site-enterprise-network.pdf",
       "linkLabel": "Open the report (PDF)"
     },

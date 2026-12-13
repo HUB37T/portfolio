@@ -66,7 +66,8 @@ h3 a:hover{text-decoration:underline}
 .more h3,.certs h3{font-size:18px}
 .more p{margin:0 0 12px}
 .more p:last-child{margin:0}
-.more .btn{background:var(--bg)}
+.more .btn:not(.primary){background:var(--bg)}
+.more .actions{margin-top:16px}
 .shot{display:block;margin-bottom:16px}
 .shot img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
 .shot.top-crop img{object-fit:cover;object-position:top}

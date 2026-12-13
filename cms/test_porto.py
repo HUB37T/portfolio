@@ -58,6 +58,10 @@ page = porto.render(changed(lambda c: c["projects"].append(bare)))
 assert '<a class="cover" href="uploads/abc.jpg">' in page and "<h3>New</h3>" in page
 assert "Portfolio with a walkthrough of three projects." in page
 
+# other work can have a walkthrough page next to its own link
+page = porto.render(changed(lambda c: c["work"][0].update(walkthrough="network/", link="https://example.com/r.pdf")))
+assert '<a class="btn primary" href="network/">Read the walkthrough</a><a class="btn" href="https://example.com/r.pdf">' in page
+
 # every label the editor offers is one the server accepts and draws
 choices = json.loads(re.search(r'"tags", \{ choices: (\[[^\]]*\])', (porto.HERE / "admin.js").read_text(encoding="utf-8")).group(1))
 assert choices == list(porto.TAGS) == ["AI/ML", "Computer Vision", "5G", "Network Infrastructure"]

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Multi-site enterprise network · Hubert Cendana</title>
+<meta name="description" content="A company network with seven sites, built in GNS3: OSPF, BGP with a backup internet exit, VLANs, DHCP, NAT and IPv6. The final project of a computer networking internship.">
+<link rel="canonical" href="https://hub37t.dev/network/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hub37t.dev/network/">
+<meta property="og:title" content="Multi-site enterprise network · Hubert Cendana">
+<meta property="og:description" content="A company network with seven sites, built in GNS3: OSPF, BGP with a backup internet exit, VLANs, DHCP, NAT and IPv6. The final project of a computer networking internship.">
+<meta property="og:image" content="https://hub37t.dev/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Hubert Cendana, hub37t.dev">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.ico?v=1" sizes="48x48">
+<link rel="icon" href="../favicon.svg?v=1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=1">
+<link rel="stylesheet" href="../style.css?v=23">
+</head>
+<body>
+<nav class="top wrap" aria-label="Main">
+  <a class="brand" href="../">Hubert Cendana</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#experience">Experience</a>
+  <a href="../#research">Research</a>
+  <a href="../#contact">Contact</a>
+</nav>
+<main>
+<header class="intro wrap">
+  <h1>Multi-site enterprise network</h1>
+  <ul class="tags"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="flow" d="M24 17v8M10 33v-8h28v8M24 25v8"/><rect x="18" y="7" width="12" height="10" rx="2"/><rect x="5" y="33" width="10" height="9" rx="2"/><rect x="19" y="33" width="10" height="9" rx="2"/><rect x="33" y="33" width="10" height="9" rx="2"/></svg>Network Infrastructure</li></ul>
+  <p class="bio">A company network with seven sites, built in GNS3: OSPF, BGP with a backup internet exit, VLANs, DHCP, NAT and IPv6. The final project of a computer networking internship.</p>
+  <div class="actions"><a class="btn primary" href="../docs/multi-site-enterprise-network.pdf">Open the report (PDF)</a></div>
+  <p class="note">A simulation, not a deployed network. The report is written in Indonesian.</p>
+  <p class="stack">GNS3, Cisco IOS</p>
+</header>
+<section class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>
+      <h3>Topology</h3>
+      <p>Seven routers for a fictional logistics company: headquarters (HQ), West Sales, East Sales, the factory, the data center, operations and a franchise partner. It is hub-and-spoke around HQ, and West Sales, the factory and the franchise also share a second segment meant to keep them connected if HQ goes down.</p>
+      <figure><a href="../img/net-topology.webp"><img src="../img/net-topology.webp" width="1600" height="1330" alt="The GNS3 topology, grouped by network segment. Router names are in Indonesian." loading="lazy"></a><figcaption>The GNS3 topology, grouped by network segment. Router names are in Indonesian.</figcaption></figure>
+    </li>
+    <li>
+      <h3>VLANs, trunks and addresses</h3>
+      <p>Each department sits in its own VLAN, carried between switches and routers over 802.1q trunks. Every branch router hands out IPv4 addresses by DHCP. Links to HQ use /30 subnets and the department LANs use /29.</p>
+      <figure><a href="../img/net-trunk.webp"><img src="../img/net-trunk.webp" width="797" height="487" alt="Trunk ports on one switch, carrying VLANs 10 and 40." loading="lazy"></a><figcaption>Trunk ports on one switch, carrying VLANs 10 and 40.</figcaption></figure>
+    </li>
+    <li>
+      <h3>OSPF with several areas</h3>
+      <p>HQ forms area 0, the backbone, and the branches have their own areas, 1 to 6, so a change inside one branch does not make every router recalculate. An early version also used static routes; they were removed after they turned out to miss some paths and lengthen others.</p>
+      <figure><a href="../img/net-ospf.webp"><img src="../img/net-ospf.webp" width="964" height="367" alt="West Sales: its LAN is in area 1, the links towards the other routers are in area 0." loading="lazy"></a><figcaption>West Sales: its LAN is in area 1, the links towards the other routers are in area 0.</figcaption></figure>
+    </li>
+    <li>
+      <h3>BGP with a route reflector</h3>
+      <p>The company is AS 100. HQ is the route reflector, so a new router only needs one internal BGP session instead of one with every other router. Two external BGP neighbours lead to the internet: the main exit (AS 65001) and a backup (AS 65002). Local preference, 200 against 100, makes the main one win.</p>
+      <figure><a href="../img/net-bgp-hq.webp"><img src="../img/net-bgp-hq.webp" width="965" height="639" alt="HQ: its BGP neighbours and table. The default route (0.0.0.0) goes to AS 65001 with local preference 200." loading="lazy"></a><figcaption>HQ: its BGP neighbours and table. The default route (0.0.0.0) goes to AS 65001 with local preference 200.</figcaption></figure>
+    </li>
+    <li>
+      <h3>Failover to the backup exit</h3>
+      <p>When the path from HQ to the main exit is down, the other routers learn the default route through the backup. Once it is back, traffic returns to the main exit.</p>
+      <figure><a href="../img/net-backup.webp"><img src="../img/net-backup.webp" width="942" height="396" alt="Main exit down: the data center router takes its default route from AS 65002." loading="lazy"></a><figcaption>Main exit down: the data center router takes its default route from AS 65002.</figcaption></figure>
+      <figure><a href="../img/net-main.webp"><img src="../img/net-main.webp" width="850" height="285" alt="Main exit restored: the same router takes it from AS 65001 again." loading="lazy"></a><figcaption>Main exit restored: the same router takes it from AS 65001 again.</figcaption></figure>
+    </li>
+    <li>
+      <h3>IPv6</h3>
+      <p>Hosts get IPv6 addresses automatically (SLAAC), and OSPFv3 routes between the segments.</p>
+      <figure><a href="../img/net-ipv6.webp"><img src="../img/net-ipv6.webp" width="849" height="197" alt="A trace over IPv6 from the franchise seller to the data center." loading="lazy"></a><figcaption>A trace over IPv6 from the franchise seller to the data center.</figcaption></figure>
+    </li>
+    <li>
+      <h3>Reaching the internet</h3>
+      <p>The exit routers connect to the real internet through GNS3’s NAT node, with NAT (PAT) hiding the private addresses.</p>
+      <figure><a href="../img/net-ping.webp"><img src="../img/net-ping.webp" width="745" height="203" alt="Host B1 in West Sales pinging google.com." loading="lazy"></a><figcaption>Host B1 in West Sales pinging google.com.</figcaption></figure>
+    </li>
+  </ol>
+</section>
+<section class="wrap">
+  <h2>Limitation</h2>
+  <p>HQ is the remaining single point of failure. It is the centre of the OSPF backbone and the only route reflector, so if it fails, routing between branches breaks and BGP routes stop being passed on.</p>
+  <p class="next">Next project: <a href="../rain/">MLOps Rain Prediction</a></p>
+</section>
+</main>
+<footer class="wrap"><span>Hubert Cendana</span><a href="https://www.linkedin.com/in/hubert-cendana">LinkedIn</a><a href="https://github.com/HUB37T">GitHub</a></footer>
+<script src="../bg.js?v=6"></script>
+<script src="../zoom.js?v=3"></script>
+</body>
+</html>

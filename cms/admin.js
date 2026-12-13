@@ -27,6 +27,7 @@ const SECTIONS = [
     field("alt", "Deskripsi gambar (untuk pembaca layar)"),
     field("text", "Keterangan", "long"),
     field("stack", "Stack"),
+    field("walkthrough", "Halaman walkthrough (contoh: network/, kosongkan kalau tidak ada)"),
     field("link", "Tautan (https://)"),
     field("linkLabel", "Tulisan di tombol tautan"),
   ] },

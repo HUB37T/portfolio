@@ -33,7 +33,8 @@ SCHEMA = {
     "projects": [{"title": "line", "image": "image", "alt": "line?", "tags": ["tag"], "text": "text",
                   "stack": "line?", "walkthrough": "link?", "demo": "link?", "source": "link?"}],
     "work": [{"title": "line", "image": "image", "width": "size", "height": "size", "alt": "line?",
-              "text": "text", "stack": "line?", "link": "link?", "linkLabel": "line?"}],
+              "text": "text", "stack": "line?", "walkthrough": "link?", "link": "link?",
+              "linkLabel": "line?"}],
     "experience": [{"when": "line", "title": "line", "org": "line?", "points": ["text"],
                     "photos": [{"image": "image", "width": "size", "height": "size", "alt": "line?"}]}],
     "certificates": [{"group": "line",
@@ -144,8 +145,10 @@ def work(w):
            f'      <p>{t(w["text"])}</p>']
     if w["stack"]:
         out.append(f'      <p class="stack">{t(w["stack"])}</p>')
-    if w["link"]:
-        out.append(f'      <p>{button(w["link"], w["linkLabel"] or "Open")}</p>')
+    actions = ((w["walkthrough"] and button(w["walkthrough"], "Read the walkthrough", True) or "")
+               + (w["link"] and button(w["link"], w["linkLabel"] or "Open")))
+    if actions:
+        out.append(f'      <div class="actions">{actions}</div>')
     return "\n".join(out + ["    </article>"])
 
 
