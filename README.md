@@ -1,7 +1,7 @@
 # portfolio
 
 Source of [hub37t.dev](https://hub37t.dev): one home page and a step-by-step walkthrough for each of three projects and for the network simulation.
-Plain HTML and CSS in `site/`, dark theme. Three scripts: `site/zoom.js` opens pictures in a pop-up, `site/bg.js` lets the network background (`site/img/bg.svg`) react to the pointer (emblems can be dragged with a mouse) and fade on scroll, and `site/game.js` is the network puzzle on the home page (check its logic with `node test_game.js`).
+Plain HTML and CSS in `site/`, dark theme. Three scripts: `site/zoom.js` opens pictures in a pop-up, `site/bg.js` lets the network background (`site/img/bg.svg`) react to the pointer (emblems can be dragged with a mouse) and fade on scroll (on the home page of a wide screen it also plays a 5G handover, with the KV cache following a phone from tower to tower; the mouse cursor, `site/img/phone.svg`, is that phone), and `site/game.js` is the network puzzle on the home page (check its logic with `node test_game.js`).
 
 Walkthrough text lives in the HTML pages; home page text lives in the editor's content (see below). Project text is taken from the project repositories, and the other work, experience, certificates and skills on the home page come from Hubert's CV; photos, badges and screenshots there were supplied by Hubert. Keep it that way when editing. `site/sitemap.xml` lists the pages; add new ones there.
 

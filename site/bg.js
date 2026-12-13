@@ -1,7 +1,7 @@
 "use strict";
 // The emblem background answers the pointer: the nearest emblem lights up and links to it,
 // like a device attaching to a node, and emblems can be dragged with a mouse. Without this script the same SVG stays as a still-life CSS background.
-const url = new URL("img/bg.svg?v=4", document.currentScript.src);
+const url = new URL("img/bg.svg?v=5", document.currentScript.src);
 fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text) => {
   const layer = document.createElement("div");
   layer.className = "bg";
@@ -35,7 +35,87 @@ fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text)
     }
   }
 
-  let lit, held;
+  // Home page only: the mouse is a phone served by the closest 5G tower, and when it is handed over the
+  // model's KV cache has to follow. Only the public research topic is drawn: no method, no numbers.
+  // Narrow screens stack the page over the network, where the story could not be read.
+  const wide = !matchMedia("(max-width: 960px)").matches;
+  const towers = wide && document.getElementById("research") ? nodes.filter((n) => "gnb" in n.dataset) : [];
+  const story = towers.length > 1 ? handover() : undefined;
+
+  function handover() {
+    const add = (name, inner) => {
+      const g = document.createElementNS(svg.namespaceURI, "g");
+      g.setAttribute("class", name);
+      g.innerHTML = inner;
+      svg.append(g);
+      return g;
+    };
+    const backhaul = add("bg-backhaul", "<path/>");
+    const kv = add("bg-kv", '<rect x="-54" y="-18" width="108" height="36" rx="8"/><text y="6">KV cache</text>');
+    const phone = add("bg-ue", '<rect x="-11" y="-20" width="22" height="40" rx="5"/><path d="M-4 13h8"/>');
+    const caption = document.createElement("p");
+    caption.className = "story";
+    caption.setAttribute("aria-hidden", "true");
+    caption.textContent = "Your phone is served by the nearest 5G tower (gNB).";
+    document.body.append(caption);
+    const show = (on) => [kv, backhaul].forEach((g) => g.classList.toggle("show", on));
+    let serving, flight;
+    const hops = nodes.filter((n) => "hop" in n.dataset).sort((a, b) => a.dataset.hop - b.dataset.hop);
+    // the cables from one tower to another, through whatever lies between
+    const cables = (a, b) => {
+      const i = hops.indexOf(a), j = hops.indexOf(b);
+      return i < j ? hops.slice(i, j + 1) : hops.slice(j, i + 1).reverse();
+    };
+    // the point a share t of the way along a line through points
+    const along = (points, t) => {
+      const lengths = points.slice(1).map((q, i) => Math.hypot(q[0] - points[i][0], q[1] - points[i][1]));
+      let left = t * lengths.reduce((a, b) => a + b, 0), i = 0;
+      while (i < lengths.length - 1 && left > lengths[i]) left -= lengths[i++];
+      const k = lengths[i] ? left / lengths[i] : 1;
+      return points[i].map((v, axis) => v + (points[i + 1][axis] - v) * k);
+    };
+
+    function fly(route, start, where) {
+      const began = performance.now(), mine = (flight = { at: start });
+      show(true);
+      requestAnimationFrame(function step(now) {
+        if (flight !== mine) return; // handed over again: the newer flight carries on from here
+        const t = still.matches ? 1 : Math.min(1, Math.max(0, (now - began) / 2000));
+        const points = [start, ...route.slice(1).map(where)];
+        mine.at = along(points, t);
+        backhaul.firstChild.setAttribute("d", `M${points.join("L")}`);
+        kv.setAttribute("transform", `translate(${mine.at})`);
+        if (t < 1) return requestAnimationFrame(step);
+        setTimeout(() => {
+          if (flight !== mine) return;
+          flight = undefined;
+          show(false);
+          caption.textContent = "The cache arrived. That transfer between gNBs is what I\u2019m looking into.";
+        }, 900);
+      });
+    }
+
+    // p is the phone; where(node) is a tower's position on screen, in drawing units
+    return (p, where, mouse) => {
+      phone.style.display = mouse ? "none" : "";
+      const away = (n) => Math.hypot(where(n)[0] - p.x, where(n)[1] - p.y);
+      const best = towers.reduce((a, b) => (away(b) < away(a) ? b : a));
+      serving ??= best;
+      if (away(best) < away(serving) - 60) { // a margin, as in real handover, so it does not flap
+        const route = cables(serving, best);
+        const start = flight ? flight.at : where(serving);
+        serving = best;
+        caption.textContent = "Handover: the AI model\u2019s KV cache has to follow you to the new gNB.";
+        fly(route, start, where);
+      }
+      light(serving);
+      phone.setAttribute("transform", `translate(${p.x} ${p.y})`);
+      link.setAttribute("d", `M${p.x} ${p.y}L${where(serving).join(" ")}`);
+      link.style.visibility = "visible";
+    };
+  }
+
+  let lit, held, handled; // handled: a mouse has taken over the phone
   const point = (event) => new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
   function light(node) {
     if (node === lit) return;
@@ -57,9 +137,14 @@ fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text)
     };
     const away = (n) => Math.hypot(at(n)[0] - p.x, at(n)[1] - p.y);
     const near = nodes.reduce((best, n) => (away(n) < away(best) ? n : best));
-    light(near);
-    link.setAttribute("d", `M${p.x} ${p.y}L${at(near).join(" ")}`);
-    link.style.visibility = "visible";
+    if (!story) {
+      light(near);
+      link.setAttribute("d", `M${p.x} ${p.y}L${at(near).join(" ")}`);
+      link.style.visibility = "visible";
+    } else if (event.pointerType === "mouse") {
+      handled = true;
+      story(p, at, true);
+    }
     // touch is left alone so that swiping over the network still scrolls the page
     const free = event.pointerType !== "touch" && !event.target.closest("dialog,a,button,img,figure,p,h1,h2,h3,li,dt,dd,.game");
     return free && away(near) <= near.querySelector(".bg-disc").r.baseVal.value * 1.2 ? near : undefined;
@@ -85,8 +170,31 @@ fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text)
   addEventListener("pointerup", drop);
   addEventListener("pointercancel", drop);
   document.documentElement.addEventListener("pointerleave", () => {
-    if (held) return;
+    if (held || story) return;
     light(undefined);
     link.style.visibility = "hidden";
   });
+
+  // Until a mouse moves (and on touch screens) the phone walks by itself, there and back,
+  // outside the cables so that the page content does not hide it.
+  if (story) {
+    const where = (n) => [Number(n.dataset.x), Number(n.dataset.y)];
+    const round = [[900, 150], [1150, 55], [1390, 60], [1555, 220], [1565, 400], [1550, 610]];
+    let walked = 0, last;
+    const walk = (now) => {
+      if (handled) return;
+      if (scrollY <= innerHeight / 3) {
+        walked += Math.min(100, now - (last ?? now));
+        const left = point({ clientX: 0, clientY: 0 }).x;
+        const way = round.filter(([x]) => x > left + 20);
+        const stops = [...way, ...way.slice(1, -1).reverse()];
+        const leg = still.matches ? 0 : walked / 1700, i = Math.floor(leg), t = leg - i;
+        const a = stops[i % stops.length], b = stops[(i + 1) % stops.length];
+        story({ x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t }, where);
+      }
+      last = now;
+      if (!still.matches) requestAnimationFrame(walk);
+    };
+    requestAnimationFrame(walk);
+  }
 }).catch(() => {});
