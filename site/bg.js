@@ -57,7 +57,7 @@ fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text)
     caption.className = "story";
     caption.setAttribute("aria-hidden", "true");
     caption.textContent = "Your phone is served by the nearest 5G tower (gNB).";
-    document.body.append(caption);
+    document.querySelector(".hero .actions").after(caption);
     const show = (on) => [kv, backhaul].forEach((g) => g.classList.toggle("show", on));
     let serving, flight;
     const hops = nodes.filter((n) => "hop" in n.dataset).sort((a, b) => a.dataset.hop - b.dataset.hop);
