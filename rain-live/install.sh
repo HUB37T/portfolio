@@ -1,6 +1,6 @@
 #!/bin/sh
 # Live Rain demo: read-only API + hourly prediction pipeline. Run as root from a folder holding
-# src/ and models/rain-baseline-v1/ (from the MLOps-Rain-Prediction repo) and dist/ (the built dashboard).
+# src/ and models/rain-random-forest-v1/ (from the MLOps-Rain-Prediction repo) and dist/ (the built dashboard).
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 app=/opt/rain-live
@@ -14,10 +14,10 @@ if [ -z "$(swapon --noheadings)" ]; then
 fi
 
 id rain >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin rain
+rm -rf "$app/src" "$app/models"
 mkdir -p "$app/models" "$app/data/raw" "$app/data/processed" "$app/data/quarantine" "$app/data/predictions" /var/www/rain-live
-rm -rf "$app/src" "$app/models/rain-baseline-v1"
 cp -r "$here/src" "$app/src"
-cp -r "$here/models/rain-baseline-v1" "$app/models/"
+cp -r "$here/models/rain-random-forest-v1" "$app/models/"
 rm -rf /var/www/rain-live/*
 cp -r "$here/dist/." /var/www/rain-live/
 chmod -R u=rwX,go=rX "$app/src" "$app/models" /var/www/rain-live
@@ -32,7 +32,7 @@ chown -R rain:rain "$app/data"
 common="User=rain
 WorkingDirectory=$app
 Environment=PYTHONPATH=$app/src PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
-Environment=RAIN_MODEL_DIR=$app/models/rain-baseline-v1
+Environment=RAIN_MODEL_DIR=$app/models/rain-random-forest-v1
 Environment=RAIN_PREDICTION_DB_PATH=$app/data/predictions/predictions.db
 NoNewPrivileges=yes
 ProtectSystem=strict
@@ -68,7 +68,7 @@ Type=oneshot
 $common
 ExecStart=$app/.venv/bin/python src/data/ingest_data.py
 ExecStart=$app/.venv/bin/python src/data/preprocess.py --raw-dir data/raw/open_meteo --processed-dir data/processed --quarantine-dir data/quarantine
-ExecStart=$app/.venv/bin/python -m rain_prediction.inference.job --model-dir models/rain-baseline-v1 --processed-dir data/processed --database-path data/predictions/predictions.db
+ExecStart=$app/.venv/bin/python -m rain_prediction.inference.job --model-dir models/rain-random-forest-v1 --processed-dir data/processed --database-path data/predictions/predictions.db
 # every run saves new files; keep a few days so the small disk does not fill
 ExecStartPost=/usr/bin/find data/raw data/processed data/quarantine -type f -mtime +3 -delete
 MemoryMax=400M

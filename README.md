@@ -50,7 +50,7 @@ sudo chown -R porto:porto /var/lib/porto && sudo systemctl restart porto-admin
 
 ## Live Rain demo
 
-`hub37t.dev/rain-live/` is the dashboard of MLOps-Rain-Prediction with its API and hourly pipeline on the same server, without MLflow. To install or update it, put `rain-live/install.sh` in one folder with `src/` and `models/rain-baseline-v1/` from that repository and the dashboard built into `dist/` (`npx vite build --base=/rain-live/`, from PowerShell so the path is not rewritten), copy the folder to the server and run `sudo sh install.sh`. Logs: `journalctl -u rain-pipeline -u rain-api`.
+`hub37t.dev/rain-live/` is the dashboard of MLOps-Rain-Prediction with its API and hourly pipeline on the same server, without MLflow. To install or update it, put `rain-live/install.sh` in one folder with `src/` from that repository, `models/rain-random-forest-v1/` (not in git, copied from where it was trained) and the dashboard built into `dist/` (`npx vite build --base=/rain-live/`, from PowerShell so the path is not rewritten), copy the folder to the server and run `sudo sh install.sh`. Logs: `journalctl -u rain-pipeline -u rain-api`.
 
 ## Preview
 
