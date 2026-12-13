@@ -26,6 +26,20 @@ hub37t.dev {
 		file_server
 	}
 
+	# live Rain demo (rain-live/install.sh): static dashboard and a read-only API
+	@rainapi {
+		method GET HEAD
+		path /api/v1/*
+	}
+	handle @rainapi {
+		reverse_proxy 127.0.0.1:8000
+	}
+	redir /rain-live /rain-live/
+	handle_path /rain-live/* {
+		root * /var/www/rain-live
+		file_server
+	}
+
 	handle {
 		root * /var/www/porto
 		file_server

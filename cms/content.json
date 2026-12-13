@@ -15,7 +15,7 @@
       "text": "An experimental system that estimates the chance of rain over the next three hours in the city of Malang. It is not an official weather warning.",
       "stack": "Python, scikit-learn, MLflow, DVC, FastAPI, React, TypeScript, Vite, Docker Compose, GitHub Actions",
       "walkthrough": "rain/",
-      "demo": "",
+      "demo": "https://hub37t.dev/rain-live/",
       "source": "https://github.com/HUB37T/MLOps-Rain-Prediction"
     },
     {
