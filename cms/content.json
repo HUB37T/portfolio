@@ -55,8 +55,8 @@
       "alt": "GNS3 topology: a headquarters router linking sales, factory, data center, operator and franchise networks",
       "text": "A GNS3 simulation built as the final project of a computer networking internship: static routing, multi-area OSPF, BGP, VLANs, DHCP, NAT, ACLs and IPv6 with SLAAC.",
       "stack": "GNS3",
-      "link": "",
-      "linkLabel": ""
+      "link": "https://hub37t.dev/docs/multi-site-enterprise-network.pdf",
+      "linkLabel": "Open the report (PDF)"
     },
     {
       "title": "ICN practicum LMS",
@@ -66,8 +66,8 @@
       "alt": "ICN practicum portal with a photo of lab members and the active practicum modules",
       "text": "Co-developed a learning management system for the ICN laboratory on the open-source ClassroomIO platform: classes, attendance, assignments and grading, with role-based access and audit logging.",
       "stack": "TypeScript, SvelteKit, Hono, PostgreSQL, Docker, Playwright, n8n",
-      "link": "",
-      "linkLabel": ""
+      "link": "https://icn-filkom.ub.ac.id/praktikum/",
+      "linkLabel": "Open the platform"
     },
     {
       "title": "Beyond Connectivity",
