@@ -1,5 +1,6 @@
 "use strict";
 // Network puzzle: turn the tiles until every site has a cable path back to the core.
+// Each site that comes online unlocks a link to a part of the portfolio.
 const SIZE = 4, CORE = 5;
 // A tile is a bit mask of the sides its cables reach: [bit, dx, dy, bit of the facing side]
 const SIDES = [[1, 0, -1, 4], [2, 1, 0, 8], [4, 0, 1, 1], [8, -1, 0, 2]];
@@ -21,8 +22,18 @@ function online(masks) {
   return seen;
 }
 
-// Growing a random spanning tree from the core guarantees every board has a solution.
+// The dead ends are the sites; a turn never changes how many sides a tile has.
+const sites = (masks) => masks.flatMap((m, i) => (i !== CORE && (m & (m - 1)) === 0 ? [i] : []));
+
+// Every board has room for each project: regrow the rare tree with too few dead ends.
 function solved(random = Math.random) {
+  let masks;
+  do masks = grow(random); while (sites(masks).length < SITES.length);
+  return masks;
+}
+
+// Growing a random spanning tree from the core guarantees every board has a solution.
+function grow(random) {
   const masks = Array(SIZE * SIZE).fill(0), done = new Set([CORE]);
   while (done.size < masks.length) {
     const edges = [...done].flatMap((i) => SIDES.map(([bit, dx, dy, back]) => [i, neighbour(i, dx, dy), bit, back])
@@ -46,17 +57,51 @@ function scramble(masks, random = Math.random) {
   return out;
 }
 
-const ICONS = { // 48x48 line icons
+// shortcut: the links are written here, not read from the editor's content; change both if a page moves
+const ICONS = { // name, 48x48 line icon, link, link text
   core: ["Core", '<path d="M24 17v8M10 33v-8h28v8M24 25v8"/><rect x="18" y="7" width="12" height="10" rx="2"/><rect x="5" y="33" width="10" height="9" rx="2"/><rect x="19" y="33" width="10" height="9" rx="2"/><rect x="33" y="33" width="10" height="9" rx="2"/>'],
-  radio: ["5G site", '<path d="M16 44 24 20l8 24M19 35h10"/><circle cx="24" cy="16" r="3"/><path d="M17 23a10 10 0 0 1 0-14M31 9a10 10 0 0 1 0 14"/>'],
-  ai: ["AI server", '<rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 12V5M30 12V5M18 43v-7M30 43v-7M12 18H5M12 30H5M43 18h-7M43 30h-7M18 30l4-12 4 12M19.5 26h5M31 18v12"/>'],
-  server: ["Server", '<rect x="8" y="7" width="32" height="10" rx="2"/><rect x="8" y="19" width="32" height="10" rx="2"/><rect x="8" y="31" width="32" height="10" rx="2"/><path d="M14 12h.1M14 24h.1M14 36h.1"/>'],
-  router: ["Router", '<rect x="6" y="26" width="36" height="14" rx="3"/><path d="M13 33h.1M20 33h.1M32 26V14M25 13a10 10 0 0 1 14 0"/>'],
+  radio: ["5G site", '<path d="M16 44 24 20l8 24M19 35h10"/><circle cx="24" cy="16" r="3"/><path d="M17 23a10 10 0 0 1 0-14M31 9a10 10 0 0 1 0 14"/>', "#research", "5G research"],
+  ai: ["AI server", '<rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 12V5M30 12V5M18 43v-7M30 43v-7M12 18H5M12 30H5M43 18h-7M43 30h-7M18 30l4-12 4 12M19.5 26h5M31 18v12"/>', "rain/", "Rain prediction"],
+  server: ["Server", '<rect x="8" y="7" width="32" height="10" rx="2"/><rect x="8" y="19" width="32" height="10" rx="2"/><rect x="8" y="31" width="32" height="10" rx="2"/><path d="M14 12h.1M14 24h.1M14 36h.1"/>', "wastenot/", "WasteNot AI"],
+  router: ["Router", '<rect x="6" y="26" width="36" height="14" rx="3"/><path d="M13 33h.1M20 33h.1M32 26V14M25 13a10 10 0 0 1 14 0"/>', "network/", "Network walkthrough"],
+  camera: ["Camera", '<rect x="6" y="15" width="36" height="25" rx="4"/><path d="M16 15l4-7h8l4 7"/><circle cx="24" cy="27" r="7"/>', "traq/", "Vehicle tracking"],
 };
+const SITES = ["ai", "router", "camera", "server", "radio"];
+// where each side of a tile ends, in the 100x100 drawing
+const EDGE = { 1: "50 0", 2: "100 50", 4: "50 100", 8: "0 50" };
 
 function mount(root) {
   const board = root.querySelector(".board"), status = root.querySelector("[aria-live]");
   let masks, turns;
+  const found = document.createElement("ul"); // unlocked links stay for the whole visit
+  found.className = "found";
+  found.setAttribute("aria-label", "Unlocked pages");
+  root.append(found);
+
+  function unlock(kind) {
+    if (found.querySelector(`[data-kind="${kind}"]`)) return;
+    const [, , href, label] = ICONS[kind];
+    const item = document.createElement("li");
+    item.dataset.kind = kind;
+    item.innerHTML = `<a class="btn" href="${href}">${label}</a>`;
+    found.append(item);
+  }
+
+  // Once won, dashes travel outwards from the core: in by the side nearer the core, out by the rest.
+  function send() {
+    const toCore = { [CORE]: 0 };
+    for (const i of online(masks)) {
+      for (const [bit, dx, dy, back] of SIDES) {
+        const j = neighbour(i, dx, dy);
+        if (j >= 0 && masks[i] & bit && masks[j] & back && j !== CORE && !(j in toCore)) toCore[j] = back;
+      }
+    }
+    [...board.children].forEach((tile, i) => {
+      const paths = SIDES.filter(([bit]) => masks[i] & bit)
+        .map(([bit]) => (bit === toCore[i] ? `M${EDGE[bit]}L50 50` : `M50 50L${EDGE[bit]}`));
+      tile.querySelector(".packets").setAttribute("d", paths.join(""));
+    });
+  }
 
   function draw() {
     const lit = online(masks), won = lit.size === masks.length;
@@ -64,7 +109,9 @@ function mount(root) {
       tile.classList.toggle("on", lit.has(i));
       tile.setAttribute("aria-label", `${tile.dataset.name}, row ${Math.floor(i / SIZE) + 1}, column ${(i % SIZE) + 1}, ${lit.has(i) ? "online" : "offline"}`);
       tile.setAttribute("aria-disabled", String(won));
+      if (tile.dataset.kind && lit.has(i)) unlock(tile.dataset.kind);
     });
+    if (won) send();
     root.classList.toggle("won", won);
     const count = `${turns} ${turns === 1 ? "turn" : "turns"}`;
     status.textContent = won ? `All sites online in ${count}.` : `${lit.size} of ${masks.length} online, ${count}.`;
@@ -76,7 +123,7 @@ function mount(root) {
     let site = 0;
     board.replaceChildren(...masks.map((mask, i) => {
       const ends = SIDES.filter(([bit]) => mask & bit).length;
-      const kind = i === CORE ? "core" : ends === 1 ? ["radio", "ai", "server", "router"][site++ % 4] : null;
+      const kind = i === CORE ? "core" : ends === 1 ? SITES[site++ % SITES.length] : null;
       const cables = [[1, "V0"], [2, "H100"], [4, "V100"], [8, "H0"]].filter(([bit]) => mask & bit).map(([, to]) => `M50 50${to}`).join("");
       const hub = kind
         ? `<circle class="disc" cx="50" cy="50" r="27"/><g class="icon" transform="translate(31 31) scale(.8)">${ICONS[kind][1]}</g>`
@@ -85,7 +132,8 @@ function mount(root) {
       tile.type = "button";
       tile.className = kind === "core" ? "tile core" : "tile";
       tile.dataset.name = kind ? ICONS[kind][0] : "Cable";
-      tile.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="cable" d="${cables}"/>${hub}</svg>`;
+      if (kind && kind !== "core") tile.dataset.kind = kind;
+      tile.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="cable" d="${cables}"/><path class="packets"/>${hub}</svg>`;
       let spins = 0;
       tile.addEventListener("click", () => {
         if (tile.getAttribute("aria-disabled") === "true") return;
@@ -105,4 +153,4 @@ function mount(root) {
 }
 
 if (typeof document !== "undefined") mount(document.querySelector(".game"));
-else module.exports = { turn, online, solved, scramble };
+else module.exports = { turn, online, solved, scramble, sites };

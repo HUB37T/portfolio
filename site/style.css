@@ -149,6 +149,12 @@ html:has(.zoom[open]){overflow:hidden}
 .tile.core .icon{stroke:var(--bg)}
 .won .tile{border-color:var(--text);cursor:default}
 .status{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.found{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.found:empty{display:none}
+.found .btn{padding:5px 10px;font-size:13px}
+.tile .packets{fill:none;stroke:var(--bg);stroke-width:5;stroke-dasharray:2 23;display:none}
+.won .tile .packets{display:inline;animation:packet .7s linear infinite}
+@keyframes packet{to{stroke-dashoffset:-25}}
 .status p{margin:0;font-size:14px;font-variant-numeric:tabular-nums}
 .status .btn{flex:none;padding:6px 12px;background:none;font-family:inherit;font-size:14px;cursor:pointer}
 
