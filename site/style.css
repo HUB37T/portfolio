@@ -24,7 +24,7 @@ html{cursor:url(img/phone.svg) 7 7,auto}
 .bg svg{display:block;width:100%;height:100%}
 body.live::before{display:none}
 .bg{transition:opacity .4s}
-.story{position:fixed;left:16px;bottom:14px;z-index:1;max-width:min(330px,calc(100% - 32px));margin:0;padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;line-height:1.45;pointer-events:none;transition:opacity .3s}
+.story{position:absolute;left:16px;top:82px;z-index:1;max-width:min(470px,calc(100% - 32px));margin:0;padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;line-height:1.45;pointer-events:none;transition:opacity .3s}
 body.scrolled .story{opacity:0}
 body.scrolled .bg{opacity:.28}
 .intro{padding:64px 0 56px}
