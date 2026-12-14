@@ -1,6 +1,6 @@
 "use strict";
 // Network puzzle: turn the tiles until every site has a cable path back to the core.
-// Each site that comes online unlocks a link to a part of the portfolio.
+// While a site is online it shows a link to a part of the portfolio.
 const SIZE = 4, CORE = 5;
 // A tile is a bit mask of the sides its cables reach: [bit, dx, dy, bit of the facing side]
 const SIDES = [[1, 0, -1, 4], [2, 1, 0, 8], [4, 0, 1, 1], [8, -1, 0, 2]];
@@ -73,7 +73,7 @@ const EDGE = { 1: "50 0", 2: "100 50", 4: "50 100", 8: "0 50" };
 function mount(root) {
   const board = root.querySelector(".board"), status = root.querySelector("[aria-live]");
   let masks, turns;
-  const found = document.createElement("ul"); // unlocked links stay for the whole visit
+  const found = document.createElement("ul"); // a link for each kind of site that is online right now
   found.className = "found";
   found.setAttribute("aria-label", "Unlocked pages");
   root.append(found);
@@ -109,8 +109,10 @@ function mount(root) {
       tile.classList.toggle("on", lit.has(i));
       tile.setAttribute("aria-label", `${tile.dataset.name}, row ${Math.floor(i / SIZE) + 1}, column ${(i % SIZE) + 1}, ${lit.has(i) ? "online" : "offline"}`);
       tile.setAttribute("aria-disabled", String(won));
-      if (tile.dataset.kind && lit.has(i)) unlock(tile.dataset.kind);
     });
+    const live = new Set([...board.children].filter((tile, i) => lit.has(i) && tile.dataset.kind).map((tile) => tile.dataset.kind));
+    for (const item of [...found.children]) if (!live.has(item.dataset.kind)) item.remove();
+    live.forEach(unlock);
     if (won) send();
     root.classList.toggle("won", won);
     const count = `${turns} ${turns === 1 ? "turn" : "turns"}`;

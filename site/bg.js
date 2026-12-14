@@ -1,7 +1,7 @@
 "use strict";
 // The emblem background answers the pointer: the nearest emblem lights up and links to it,
 // like a device attaching to a node, and emblems can be dragged with a mouse. Without this script the same SVG stays as a still-life CSS background.
-const url = new URL("img/bg.svg?v=5", document.currentScript.src);
+const url = new URL("img/bg.svg?v=6", document.currentScript.src);
 fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text) => {
   const layer = document.createElement("div");
   layer.className = "bg";
@@ -51,7 +51,8 @@ fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text)
       return g;
     };
     const backhaul = add("bg-backhaul", "<path/>");
-    const kv = add("bg-kv", '<rect x="-54" y="-18" width="108" height="36" rx="8"/><text y="6">KV cache</text>');
+    const kv = add("bg-kv", '<rect x="-60" y="-18" width="120" height="36" rx="18"/>' +
+      '<path d="M-46-5h10v10h-10zM-43-8v3M-39-8v3M-43 5v3M-39 5v3M-49-2h3M-49 2h3M-36-2h3M-36 2h3"/><text x="12" y="6">KV cache</text>');
     const phone = add("bg-ue", '<rect x="-11" y="-20" width="22" height="40" rx="5"/><path d="M-4 13h8"/>');
     const caption = document.createElement("p");
     caption.className = "story";
@@ -75,8 +76,29 @@ fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text)
       return points[i].map((v, axis) => v + (points[i + 1][axis] - v) * k);
     };
 
+    // Where the label sits for a tower: the first spot that is on screen and clear of the menu and the puzzle card,
+    // which are drawn over the background.
+    function beside([x, y]) {
+      const box = (el) => {
+        const r = el.getBoundingClientRect();
+        return [point({ clientX: r.left, clientY: r.top }), point({ clientX: r.right, clientY: r.bottom })];
+      };
+      const { clientWidth, clientHeight } = document.documentElement;
+      const from = point({ clientX: 0, clientY: 0 }), end = point({ clientX: clientWidth, clientY: clientHeight });
+      const card = box(document.querySelector(".game"));
+      const covers = [card, ...[...document.querySelectorAll("nav a")].map(box)];
+      const free = ([u, v]) => u - 60 >= from.x && u + 60 <= end.x && v - 18 >= from.y && v + 18 <= end.y &&
+        covers.every(([a, b]) => u + 60 <= a.x || u - 60 >= b.x || v + 18 <= a.y || v - 18 >= b.y);
+      const spot = [
+        [x, Math.max(from.y + 22, y - 80)], [x, y + 80], [x - 125, y], [x + 125, y], // above, below, left, right
+        [card[1].x + 64, y], [Math.min(x, end.x - 64), card[1].y + 24], // beside the card, under it
+      ].find(free) ?? [x, y - 80];
+      return [spot[0] - x, spot[1] - y];
+    }
+
     function fly(route, start, where) {
       const began = performance.now(), mine = (flight = { at: start });
+      const [dx, dy] = beside(where(route.at(-1))); // fixed for the whole flight, so the label does not jump
       show(true);
       requestAnimationFrame(function step(now) {
         if (flight !== mine) return; // handed over again: the newer flight carries on from here
@@ -84,7 +106,7 @@ fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((text)
         const points = [start, ...route.slice(1).map(where)];
         mine.at = along(points, t);
         backhaul.firstChild.setAttribute("d", `M${points.join("L")}`);
-        kv.setAttribute("transform", `translate(${mine.at})`);
+        kv.setAttribute("transform", `translate(${mine.at[0] + dx} ${mine.at[1] + dy})`);
         if (t < 1) return requestAnimationFrame(step);
         setTimeout(() => {
           if (flight !== mine) return;
