@@ -56,3 +56,33 @@ label.run .bar i{animation:fill var(--t) linear}
 .sim label{grid-template-columns:84px 1fr 56px;gap:8px;padding:9px 6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+/* architecture walkthrough */
+.arch{--active:#c70d68;margin-top:20px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.arch-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.arch-bar .btn{font-family:inherit;font-size:14px;cursor:pointer}
+.arch-bar .btn:not(.primary){background:var(--bg)}
+.arch-bar .btn:disabled{opacity:.45;cursor:default}
+.arch-bar label{display:flex;flex:1 1 220px;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.arch-bar select{flex:1;min-width:0;min-height:40px;padding:4px 8px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.arch .arch-caption{min-height:4.8em;margin:12px 0;font-size:15px;line-height:1.55}
+.arch-caption strong{display:block}
+.arch-caption span{color:var(--muted)}
+.arch .arch-swipe{display:none;margin:0 0 8px;font-size:13px;color:var(--muted)}
+.arch-scroll{overflow-x:auto;border-radius:8px}
+.arch-scroll svg{display:block;width:100%;height:auto}
+.arch .node-outline{fill:none;stroke:var(--active);stroke-width:3.5}
+.arch .active-line{fill:none;stroke:var(--active);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arch-arrow)}
+.arch .clearance{fill:none;stroke:#d5ebf0;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.arch .packet{fill:var(--active);stroke:#fff;stroke-width:2}
+.arch [data-architecture-note]{fill:transparent;stroke:transparent;cursor:help}
+.arch [data-architecture-note]:is(:hover,:focus-visible){stroke:#00664f;stroke-width:2.6;stroke-dasharray:4 3;outline:none}
+.arch-tip{position:fixed;z-index:5;width:max-content;max-width:min(415px,calc(100% - 20px));max-height:calc(100vh - 20px);overflow:auto;padding:13px 15px;background:var(--bg);color:var(--text);border:1px solid var(--muted);border-radius:8px;font-size:14px;line-height:1.5;pointer-events:none}
+.arch-tip strong{display:block;margin-bottom:4px}
+.arch-tip p{margin:0}
+.arch-tip div div{margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+.arch-tip .formula{font-weight:600}
+@media (max-width:720px){
+.arch{padding:10px}
+.arch .arch-swipe{display:block}
+.arch-scroll svg{width:760px}
+}
