@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>KV Cache Transfer Between gNBs · Hubert Cendana</title>
-<meta name="description" content="When a user’s device moves from one gNB to another, the language model serving it at the edge can recompute its KV cache at the new site, copy it from the old site ahead of time, or keep answering from the old one. These measurements compare those choices by time to first token (TTFT).">
+<meta name="description" content="If a user’s device moves from one gNB to another, the language model serving it at the edge can recompute its KV cache at the new site, copy it from the old site ahead of time, or keep answering from the old one. These measurements compare those choices by time to first token (TTFT).">
 <link rel="canonical" href="https://hub37t.dev/kv-cache/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hub37t.dev/kv-cache/">
 <meta property="og:title" content="KV Cache Transfer Between gNBs · Hubert Cendana">
-<meta property="og:description" content="When a user’s device moves from one gNB to another, the language model serving it at the edge can recompute its KV cache at the new site, copy it from the old site ahead of time, or keep answering from the old one. These measurements compare those choices by time to first token (TTFT).">
+<meta property="og:description" content="If a user’s device moves from one gNB to another, the language model serving it at the edge can recompute its KV cache at the new site, copy it from the old site ahead of time, or keep answering from the old one. These measurements compare those choices by time to first token (TTFT).">
 <meta property="og:image" content="https://hub37t.dev/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
@@ -35,21 +35,21 @@
   <div>
   <h1>KV Cache Transfer Between <span class="keep">gNBs</span></h1>
   <ul class="tags"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 42 24 19l8 23M19 34h10"/><circle cx="24" cy="15" r="3"/><path class="flow" d="M17 22a10 10 0 0 1 0-14M31 8a10 10 0 0 1 0 14M11 27a18 18 0 0 1 0-24M37 3a18 18 0 0 1 0 24"/></svg>5G</li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="22" width="18" height="18" rx="3"/><rect x="21" y="28" width="6" height="6"/><path d="M15 27H9M15 35H9M33 27h6M33 35h6M20 40v5M28 40v5"/><path class="flow" d="M18 16a9 9 0 0 1 12 0M13 10a17 17 0 0 1 22 0"/></svg>AI-RAN</li></ul>
-  <p class="bio">When a user’s device moves from one gNB to another, the language model serving it at the edge can recompute its KV cache at the new site, copy it from the old site ahead of time, or keep answering from the old one. These measurements compare those choices by time to first token (TTFT).</p>
+  <p class="bio">If a user’s device moves from one gNB to another, the language model serving it at the edge can recompute its KV cache at the new site, copy it from the old site ahead of time, or keep answering from the old one. These measurements compare those choices by time to first token (TTFT). The change of serving site is conceptual here: radio handover was not demonstrated.</p>
   <p class="note">Work in progress. Each figure has its own conditions, so compare numbers within a figure, not across figures.</p>
   <p class="stack">vLLM, LMCache, Mooncake, Qwen3-4B, Kubernetes, Calico</p>
   </div>
   <div class="sim" data-at="2" data-way="recompute">
-    <h2>Drag the device to <span class="keep">gNB-3</span></h2>
+    <h2>Switch the request to <span class="keep">gNB-3</span></h2>
     <svg class="stage" viewBox="0 0 400 172" aria-hidden="true"><path class="backhaul" d="M92 55H308"/><text class="quiet" x="200" y="46">+20 ms each way</text><path class="mast" d="M54 112 70 60 86 112M60 94H80"/><circle class="mast" cx="70" cy="55" r="4"/><path class="mast" d="M59 63a13 13 0 0 1 0-17M81 46a13 13 0 0 1 0 17"/><path class="mast" d="M314 112 330 60 346 112M320 94H340"/><circle class="mast" cx="330" cy="55" r="4"/><path class="mast" d="M319 63a13 13 0 0 1 0-17M341 46a13 13 0 0 1 0 17"/><text class="quiet" x="24" y="100">gNB-2</text><text class="quiet" x="378" y="100">gNB-3</text><g class="cache"><rect x="26" y="4" width="88" height="26" rx="6"/><text x="70" y="22">KV cache</text></g><g class="cache copied"><rect x="286" y="4" width="88" height="26" rx="6"/><text x="330" y="22">KV cache</text></g><circle class="busy" cx="330" cy="78" r="23"/><path class="route home" d="M70 172V116"/><path class="route local" d="M330 172V116"/><path class="route back" d="M330 172V55H76"/></svg>
-    <input class="device" type="range" min="0" max="1" step="1" value="0" aria-label="Device position" aria-valuetext="at gNB-2">
+    <input class="device" type="range" min="0" max="1" step="1" value="0" aria-label="Serving site" aria-valuetext="at gNB-2">
     <fieldset>
-      <legend>Time to first token after the move</legend>
+      <legend>Time to first token at the new site</legend>
         <label style="--w:100.0%;--t:1620ms"><input type="radio" name="way" value="recompute" checked><span>Recompute</span><span class="bar"><i></i></span><b>405 ms</b></label>
         <label style="--w:33.3%;--t:540ms"><input type="radio" name="way" value="offload"><span>Offload</span><span class="bar"><i></i></span><b>135 ms</b></label>
         <label style="--w:9.6%;--t:156ms"><input type="radio" name="way" value="copy"><span>Copy ahead</span><span class="bar"><i></i></span><b>39 ms</b></label>
     </fieldset>
-    <p class="say" aria-live="polite">The device is served at gNB-2, where its KV cache is.</p>
+    <p class="say" aria-live="polite">The request is served at gNB-2, where its KV cache is.</p>
     <p class="fine">A replay of measurements, not a live system, shown 4 times slower: Qwen3-4B-AWQ, 1536 prefix tokens, medians at the device.</p>
   </div>
 </header>
@@ -95,13 +95,13 @@
       <figure><a href="../img/kv-copy-cost.webp"><img src="../img/kv-copy-cost.webp" width="1600" height="687" alt="Two charts: copy time stays almost flat across input sizes, and the effective transfer rate rises to 47.2 MiB per second" loading="lazy"></a><figcaption>Intermediate result. 15 runs per size, +20 ms each way on the backhaul, 128-token chunks. The prefetch job is polled every 0.5 s (values are quantized), and KV size is logical (144 KiB per token), not measured on the wire.</figcaption></figure>
     </li>
     <li>
-      <h3>When the user moves</h3>
-      <p>The device starts out served at its own site (a). After it moves to another gNB, its requests can be served at the new site (b), offloaded back to the neighbouring site it came from (c), or offloaded first and served locally once the KV transfer has completed (d).</p>
+      <h3>If the user moves</h3>
+      <p>The device starts out served at its own site (a). After a move to another gNB, its requests could be served at the new site (b), offloaded back to the neighbouring site it came from (c), or offloaded first and served locally once the KV transfer has completed (d).</p>
       <figure><a href="../img/kv-scenarios.webp"><img src="../img/kv-scenarios.webp" width="1460" height="770" alt="Four diagrams of a device moving between two gNBs with their edge servers" loading="lazy"></a><figcaption>The four traffic cases.</figcaption></figure>
     </li>
     <li>
       <h3>Recompute, offload, or copy ahead</h3>
-      <p>Measured at the device after it moves from gNB-2 to gNB-3, TTFT at 1536 prefix tokens is 405 ms if gNB-3 recomputes, 135 ms if the request is offloaded to gNB-2, and 39 ms if the cache was copied to gNB-3 in advance. Inside vLLM, offload and copy are close (42 and 32 ms). What the device sees on top for offload is the backhaul, paid twice (TCP setup and request): here communication delay outweighs compute delay.</p>
+      <p>For a request served at gNB-3 whose KV cache was built at gNB-2, TTFT at 1536 prefix tokens, measured at the device, is 405 ms if gNB-3 recomputes, 135 ms if the request is offloaded to gNB-2, and 39 ms if the cache was copied to gNB-3 in advance. Inside vLLM, offload and copy are close (42 and 32 ms). What the device sees on top for offload is the backhaul, paid twice (TCP setup and request): here communication delay outweighs compute delay.</p>
       <figure><a href="../img/kv-move.webp"><img src="../img/kv-move.webp" width="1527" height="657" alt="TTFT against input size, measured at the device and in vLLM, for recompute, offload and proactive copy" loading="lazy"></a><figcaption>Qwen3-4B-AWQ, medians, 128-token chunks, +20 ms each way between sites, at least 15 valid trials per point.</figcaption></figure>
     </li>
     <li>
@@ -116,7 +116,7 @@
 <footer class="wrap"><span>Hubert Cendana</span><a href="https://www.linkedin.com/in/hubert-cendana">LinkedIn</a><a href="https://github.com/HUB37T">GitHub</a></footer>
 <script src="../bg.js?v=10"></script>
 <script src="../zoom.js?v=3"></script>
-<script src="replay.js?v=1"></script>
+<script src="replay.js?v=2"></script>
 <script src="arch.js?v=2"></script>
 </body>
 </html>

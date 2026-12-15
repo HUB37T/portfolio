@@ -1,12 +1,12 @@
 "use strict";
-// Replays the measured time to first token when the device moves from gNB-2 to gNB-3.
+// Replays the measured time to first token when the request is served at gNB-3 instead of gNB-2.
 const sim = document.querySelector(".sim");
 const device = sim.querySelector(".device");
 const SAY = {
-  home: "The device is served at gNB-2, where its KV cache is.",
+  home: "The request is served at gNB-2, where its KV cache is.",
   recompute: "gNB-3 computes the KV cache again before it can send the first token.",
   offload: "gNB-3 passes the request back to gNB-2, so it pays the backhaul twice (TCP setup and request).",
-  copy: "The cache was copied to gNB-3 before the device arrived. This assumes the copy had finished.",
+  copy: "The cache was copied to gNB-3 before the request arrived. This assumes the copy had finished.",
 };
 function show() {
   const moved = device.value === "1";
