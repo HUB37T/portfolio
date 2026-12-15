@@ -209,6 +209,7 @@ if (typeof document !== "undefined") (() => {
       bind(element, note, viewer);
     }
     doc.addEventListener("pointerdown", (event) => { if (!event.target.closest("[data-kv-info]")) hide(); });
+    doc.addEventListener("scroll", hide, true); // the window listener cannot see scrolls inside the frame
     const content = doc.querySelector(".container");
     new ResizeObserver(() => {
       const height = Math.ceil(content.getBoundingClientRect().height);
