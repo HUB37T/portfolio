@@ -57,6 +57,10 @@ label.run .bar i{animation:fill var(--t) linear}
 }
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
 /* architecture walkthrough */
+/* on wide screens the walkthrough breaks out of the 1040px column (60px is the step number's gutter) so the labels stay readable */
+@media (min-width:1100px){
+.arch{width:min(1400px,100vw - 80px);margin-left:calc((min(1040px,100vw - 40px) - min(1400px,100vw - 80px))/2 - 60px)}
+}
 .arch{--active:#ff9ec0;margin-top:20px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .arch-panel{position:sticky;top:0;z-index:2;margin:-14px -14px 0;padding:14px 14px 1px;background:var(--surface);border-radius:14px 14px 0 0}
 .arch-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
