@@ -58,6 +58,7 @@ label.run .bar i{animation:fill var(--t) linear}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
 /* architecture walkthrough */
 .arch{--active:#c70d68;margin-top:20px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.arch-panel{position:sticky;top:0;z-index:2;margin:-14px -14px 0;padding:14px 14px 1px;background:var(--surface);border-radius:14px 14px 0 0}
 .arch-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .arch-bar .btn{font-family:inherit;font-size:14px;cursor:pointer}
 .arch-bar .btn:not(.primary){background:var(--bg)}
@@ -76,6 +77,8 @@ label.run .bar i{animation:fill var(--t) linear}
 .arch .packet{fill:var(--active);stroke:#fff;stroke-width:2}
 .arch [data-architecture-note]{fill:transparent;stroke:transparent;cursor:help}
 .arch [data-architecture-note]:is(:hover,:focus-visible){stroke:#00664f;stroke-width:2.6;stroke-dasharray:4 3;outline:none}
+.arch h3{margin:22px 0 8px;font-size:17px}
+.arch iframe{display:block;width:100%;height:900px;border:0;border-radius:8px;background:#d5ebf0}
 .arch-tip{position:fixed;z-index:5;width:max-content;max-width:min(415px,calc(100% - 20px));max-height:calc(100vh - 20px);overflow:auto;padding:13px 15px;background:var(--bg);color:var(--text);border:1px solid var(--muted);border-radius:8px;font-size:14px;line-height:1.5;pointer-events:none}
 .arch-tip strong{display:block;margin-bottom:4px}
 .arch-tip p{margin:0}
@@ -83,6 +86,7 @@ label.run .bar i{animation:fill var(--t) linear}
 .arch-tip .formula{font-weight:600}
 @media (max-width:720px){
 .arch{padding:10px}
+.arch-panel{margin:-10px -10px 0;padding:10px 10px 1px}
 .arch .arch-swipe{display:block}
 .arch-scroll svg{width:760px}
 }
