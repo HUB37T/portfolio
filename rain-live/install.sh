@@ -20,6 +20,8 @@ cp -r "$here/src" "$app/src"
 cp -r "$here/models/rain-random-forest-v1" "$app/models/"
 rm -rf /var/www/rain-live/*
 cp -r "$here/dist/." /var/www/rain-live/
+# the way back to the portfolio; the dashboard itself is built from another repository
+sed -i 's|<div id="root"></div>|<nav style="padding:14px 16px 0;font:600 15px system-ui,sans-serif"><a href="/" style="display:inline-block;padding:4px 12px;border:1px solid #4a5a5c;border-radius:8px;color:#f4f1e8;text-decoration:none">← Back</a></nav>&|' /var/www/rain-live/index.html
 chmod -R u=rwX,go=rX "$app/src" "$app/models" /var/www/rain-live
 chown -R rain:rain "$app/data"
 

@@ -13,6 +13,8 @@ img{display:block;max-width:100%;height:auto}
 .top a{color:var(--muted);text-decoration:none}
 .top a:hover{color:var(--text)}
 .top .brand{margin-right:auto;color:var(--text);font-weight:600}
+.top .back{flex:none;padding:4px 12px;border:1px solid var(--line);border-radius:8px;color:var(--text)}
+.top .back:hover{border-color:var(--text)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center;padding:72px 0}
 /* faint network of infrastructure, 5G and AI emblems behind every page */
@@ -174,6 +176,7 @@ body::before,.bg,body.scrolled .bg{opacity:.24;-webkit-mask-image:none;mask-imag
 @media (max-width:720px){
 .top{column-gap:clamp(8px,3vw,16px);font-size:14px}
 .top .brand{width:100%}
+.top .back~.brand{width:calc(100% - 100px)}
 .hero{padding:44px 0 56px}
 .namerow{gap:16px}
 .photo{width:min(92px,22vw)}
