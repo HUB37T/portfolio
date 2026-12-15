@@ -1,8 +1,8 @@
 {
   "profile": {
     "photo": "img/hubert.webp?v=3",
-    "role": "AI/ML, Computer Vision, Network Infrastructure, 5G, AI-RAN",
-    "bio": "I'm a Computer Science undergraduate interested in how networks and AI work together. I have hands-on experience with network deployment, system configuration, 5G infrastructure, and Edge AI through AI-RAN. My projects include an MLOps pipeline for rain prediction in Malang and computer vision applications for waste detection and vehicle tracking. I'm especially curious about what it takes to run AI reliably at the network edge."
+    "role": "AI/ML, Computer Vision, 5G, AI-RAN, Network Infrastructure",
+    "bio": "I'm a Computer Science undergraduate working on AI and 5G. My projects include computer vision applications for waste detection and vehicle tracking, an MLOps pipeline for rain prediction in Malang, and hands-on work with 5G infrastructure and Edge AI through AI-RAN. I'm especially curious about what it takes to run AI reliably at the network edge. I also bring a network engineering foundation: network deployment and system configuration."
   },
   "projects": [
     {
