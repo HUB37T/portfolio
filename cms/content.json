@@ -44,6 +44,20 @@
       "walkthrough": "traq/",
       "demo": "",
       "source": "https://github.com/HUB37T/Vehicle-Tracking"
+    },
+    {
+      "title": "KV Cache Transfer Between gNBs",
+      "image": "img/kv-card.webp",
+      "alt": "Architecture diagram of two gNB sites, each with vLLM and an LMCache peer, and a KV cache transfer between them",
+      "tags": [
+        "5G",
+        "AI/ML"
+      ],
+      "text": "Work in progress. When a user's device moves from one gNB to another, the language model serving it at the edge can recompute its KV cache at the new site, copy it from the old site ahead of time, or keep answering from the old one. These measurements compare those choices by time to first token.",
+      "stack": "vLLM, LMCache, Mooncake, Qwen3-4B, Kubernetes, Calico",
+      "walkthrough": "kv-cache/",
+      "demo": "",
+      "source": ""
     }
   ],
   "work": [

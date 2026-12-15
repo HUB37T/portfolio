@@ -1,0 +1,58 @@
+.with-sim{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:center}
+.data{width:100%;max-width:600px;margin-top:20px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.data th,.data td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+.data th:first-child{text-align:left}
+.data thead th{color:var(--muted);font-weight:600}
+.keep{text-transform:none}
+/* handover replay */
+.sim{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.sim h2{font-size:17px;margin:0 0 14px;text-align:center}
+.stage{display:block;width:100%;height:auto;overflow:visible;font-size:15px}
+.stage text{fill:var(--text);text-anchor:middle}
+.stage .quiet{fill:var(--muted)}
+.mast,.backhaul,.route,.busy{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mast{stroke:var(--text);stroke-width:2.5}
+.backhaul{stroke:var(--line);stroke-width:3}
+.cache rect{fill:var(--bg);stroke:var(--muted)}
+.route{stroke:var(--text);stroke-width:3;stroke-dasharray:6 8;animation:flow .9s linear infinite;visibility:hidden}
+.busy{stroke:var(--muted);stroke-width:2;stroke-dasharray:5 9;visibility:hidden}
+.copied{visibility:hidden}
+.sim[data-at="2"] .home,.sim[data-at="3"][data-way=recompute] .local,.sim[data-at="3"][data-way=copy] .local,.sim[data-at="3"][data-way=offload] .back,.sim[data-way=copy] .copied{visibility:visible}
+.sim[data-at="3"][data-way=recompute] .busy{visibility:visible;animation:flow .5s linear infinite}
+/* the phone is the thumb of a native two-step slider, centred under each tower */
+.device{display:block;appearance:none;width:calc(65% + 30px);height:52px;margin:0 0 0 calc(17.5% - 15px);background:none;cursor:grab}
+.device::-webkit-slider-runnable-track{height:2px;background:var(--line)}
+.device::-webkit-slider-thumb{appearance:none;width:30px;height:50px;margin-top:-24px;border-radius:7px;border:3px solid var(--text);border-bottom-width:9px;background:var(--bg)}
+.device::-moz-range-track{height:2px;background:var(--line)}
+.device::-moz-range-thumb{width:24px;height:38px;border-radius:7px;border:3px solid var(--text);border-bottom-width:9px;background:var(--bg)}
+.device:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:8px}
+.sim fieldset{margin:18px 0 0;padding:0;border:0;min-width:0}
+.sim legend{padding:0;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.sim label{position:relative;display:grid;grid-template-columns:92px 1fr 60px;gap:10px;align-items:center;padding:9px 10px;border:1px solid transparent;border-radius:8px;font-size:14px;cursor:pointer}
+.sim label:hover{border-color:var(--line)}
+.sim label input{position:absolute;opacity:0;pointer-events:none}
+.sim label:has(input:checked){border-color:var(--text)}
+.sim label:has(input:focus-visible){outline:2px solid var(--text);outline-offset:2px}
+.sim label b{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
+.bar i{display:block;width:var(--w);height:100%;border-radius:4px;background:var(--muted)}
+label:has(input:checked) .bar i{background:var(--text)}
+label.run .bar i{animation:fill var(--t) linear}
+.say{min-height:3.3em;margin:12px 0 0;font-size:15px;line-height:1.55}
+.fine{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+@keyframes fill{from{width:0}}
+@keyframes flow{to{stroke-dashoffset:-14}}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
+.tags svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.tags li{display:flex;align-items:center;gap:7px;padding:3px 12px 3px 8px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted)}
+.tags svg{width:20px;height:20px;stroke-width:2.6}
+@media (max-width:960px){
+.with-sim{grid-template-columns:minmax(0,1fr)}
+.sim{width:min(460px,100%);margin-inline:auto}
+}
+@media (max-width:720px){
+.sim{padding:16px 14px}
+.sim label{grid-template-columns:84px 1fr 56px;gap:8px;padding:9px 6px}
+}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important}}

@@ -195,10 +195,13 @@ def person(profile):
     return json.dumps(data, indent=2, ensure_ascii=False).replace("<", "\\u003c")
 
 
+COUNT = {3: "three", 4: "four"}
+
+
 def render(content):
     c = validate(content)
     walkthroughs = sum(bool(p["walkthrough"]) for p in c["projects"])
-    summary = "Portfolio with a walkthrough of three projects." if walkthroughs == 3 else "Portfolio and projects."
+    summary = f"Portfolio with a walkthrough of {COUNT[walkthroughs]} projects." if walkthroughs in COUNT else "Portfolio and projects."
     values = {
         "description": a(f'Hubert Cendana: {c["profile"]["role"]}. {summary}'),
         "person": person(c["profile"]),

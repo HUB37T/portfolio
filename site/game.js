@@ -60,7 +60,7 @@ function scramble(masks, random = Math.random) {
 // shortcut: the links are written here, not read from the editor's content; change both if a page moves
 const ICONS = { // name, 48x48 line icon, link, link text
   core: ["Core", '<path d="M24 17v8M10 33v-8h28v8M24 25v8"/><rect x="18" y="7" width="12" height="10" rx="2"/><rect x="5" y="33" width="10" height="9" rx="2"/><rect x="19" y="33" width="10" height="9" rx="2"/><rect x="33" y="33" width="10" height="9" rx="2"/>'],
-  radio: ["5G site", '<path d="M16 44 24 20l8 24M19 35h10"/><circle cx="24" cy="16" r="3"/><path d="M17 23a10 10 0 0 1 0-14M31 9a10 10 0 0 1 0 14"/>', "#research", "5G research"],
+  radio: ["5G site", '<path d="M16 44 24 20l8 24M19 35h10"/><circle cx="24" cy="16" r="3"/><path d="M17 23a10 10 0 0 1 0-14M31 9a10 10 0 0 1 0 14"/>', "kv-cache/", "5G research"],
   ai: ["AI server", '<rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 12V5M30 12V5M18 43v-7M30 43v-7M12 18H5M12 30H5M43 18h-7M43 30h-7M18 30l4-12 4 12M19.5 26h5M31 18v12"/>', "rain/", "Rain prediction"],
   server: ["Server", '<rect x="8" y="7" width="32" height="10" rx="2"/><rect x="8" y="19" width="32" height="10" rx="2"/><rect x="8" y="31" width="32" height="10" rx="2"/><path d="M14 12h.1M14 24h.1M14 36h.1"/>', "wastenot/", "WasteNot AI"],
   router: ["Router", '<rect x="6" y="26" width="36" height="14" rx="3"/><path d="M13 33h.1M20 33h.1M32 26V14M25 13a10 10 0 0 1 14 0"/>', "network/", "Network walkthrough"],
