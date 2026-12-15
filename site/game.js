@@ -70,9 +70,20 @@ const SITES = ["ai", "router", "camera", "server", "radio"];
 // where each side of a tile ends, in the 100x100 drawing
 const EDGE = { 1: "50 0", 2: "100 50", 4: "50 100", 8: "0 50" };
 
+// The board is kept for this tab, so coming back from a page you opened carries on where you left off.
+// shortcut: only the shape is checked, not that the saved board can be solved; a tab only ever holds its own boards
+const KEY = "porto-puzzle";
+function restore(saved) {
+  const all = (list, ok) => Array.isArray(list) && list.length === SIZE * SIZE && list.every(ok);
+  const good = saved && all(saved.start, (m) => Number.isInteger(m) && m > 0 && m < 16)
+    && all(saved.spins, (n) => Number.isInteger(n) && n >= 0 && n < 1e6)
+    && Number.isInteger(saved.turns) && saved.turns >= 0 && sites(saved.start).length >= SITES.length;
+  return good ? saved : null;
+}
+
 function mount(root) {
   const board = root.querySelector(".board"), status = root.querySelector("[aria-live]");
-  let masks, turns;
+  let masks, turns, start, spins;
   const found = document.createElement("ul"); // a link for each kind of site that is online right now
   found.className = "found";
   found.setAttribute("aria-label", "Unlocked pages");
@@ -119,11 +130,21 @@ function mount(root) {
     status.textContent = won ? `All sites online in ${count}.` : `${lit.size} of ${masks.length} online, ${count}.`;
   }
 
-  function deal() {
-    masks = scramble(solved());
-    turns = 0;
+  function save() {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ start, spins, turns })); } catch { /* storage may be blocked */ }
+  }
+
+  // The cables are drawn as dealt and rotated by the turns made, so a saved board is the start plus the turns.
+  function deal(saved) {
+    start = saved ? saved.start : scramble(solved());
+    spins = saved ? saved.spins : Array(start.length).fill(0);
+    turns = saved ? saved.turns : 0;
+    masks = start.map((m, i) => {
+      for (let k = spins[i] % 4; k > 0; k--) m = turn(m);
+      return m;
+    });
     let site = 0;
-    board.replaceChildren(...masks.map((mask, i) => {
+    board.replaceChildren(...start.map((mask, i) => {
       const ends = SIDES.filter(([bit]) => mask & bit).length;
       const kind = i === CORE ? "core" : ends === 1 ? SITES[site++ % SITES.length] : null;
       const cables = [[1, "V0"], [2, "H100"], [4, "V100"], [8, "H0"]].filter(([bit]) => mask & bit).map(([, to]) => `M50 50${to}`).join("");
@@ -136,23 +157,28 @@ function mount(root) {
       tile.dataset.name = kind ? ICONS[kind][0] : "Cable";
       if (kind && kind !== "core") tile.dataset.kind = kind;
       tile.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="cable" d="${cables}"/><path class="packets"/>${hub}</svg>`;
-      let spins = 0;
+      const cable = tile.querySelector(".cable");
+      if (spins[i]) cable.style.rotate = `${spins[i] * 90}deg`; // set before it is on the page, so it does not animate
       tile.addEventListener("click", () => {
         if (tile.getAttribute("aria-disabled") === "true") return;
         masks[i] = turn(masks[i]);
         turns++;
-        tile.querySelector(".cable").style.rotate = `${++spins * 90}deg`;
+        cable.style.rotate = `${++spins[i] * 90}deg`;
         draw();
+        save();
       });
       return tile;
     }));
     draw();
+    save();
   }
 
-  root.querySelector(".again").addEventListener("click", deal);
+  root.querySelector(".again").addEventListener("click", () => deal());
   root.hidden = false;
-  deal();
+  let saved = null;
+  try { saved = restore(JSON.parse(sessionStorage.getItem(KEY))); } catch { /* nothing saved, or storage is blocked */ }
+  deal(saved);
 }
 
 if (typeof document !== "undefined") mount(document.querySelector(".game"));
-else module.exports = { turn, online, solved, scramble, sites };
+else module.exports = { turn, online, solved, scramble, sites, restore };
