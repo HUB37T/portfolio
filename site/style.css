@@ -18,7 +18,7 @@ img{display:block;max-width:100%;height:auto}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center;padding:72px 0}
 /* faint network of infrastructure, 5G and AI emblems behind every page */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/bg.svg?v=5) right center/cover no-repeat;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/bg.svg?v=7) right center/cover no-repeat;pointer-events:none}
 /* fade the network out behind the text column and let it come through on the right */
 body::before,.bg{-webkit-mask-image:linear-gradient(90deg,#0002,#0003 36%,#000 76%);mask-image:linear-gradient(90deg,#0002,#0003 36%,#000 76%)}
 html{cursor:url(img/phone.svg) 7 7,auto}
