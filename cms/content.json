@@ -47,7 +47,7 @@
     },
     {
       "title": "KV Cache Transfer Between gNBs",
-      "image": "img/kv-card.webp",
+      "image": "img/kv-card.webp?v=2",
       "alt": "Architecture diagram of two gNB sites, each with vLLM and an LMCache peer, and a KV cache transfer between them",
       "tags": [
         "5G",
